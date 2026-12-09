@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>AFPG Atlas — Public Research Preview</title>
+  <style>:root{color-scheme:light;--ink:#192420;--muted:#64716d;--surface:#f6f7f4;--paper:#fff;--stage:#fafbf8;--line:#d9dfd9;--accent:#ef6127;--dim:#e8ede9;--input:#fafbf9;--top:#fff;--link:#31596b;--shadow:#0001;--p:#8272bd;--a:#a7a276;--d:#f08058;--t:#4b9ead;--i:#7a9e86;--viz-ink:#35433c;--viz-grid:#dee6dd;--viz-link:#bdc9c0;--lane1:#f1f4ef;--lane2:#f9faf8;--control:#fff}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#ebf0ec;--muted:#a0b0ab;--surface:#111816;--paper:#19211f;--stage:#151d1b;--line:#33413c;--accent:#ff8753;--dim:#263630;--input:#232f2b;--top:#1b2622;--link:#aad2d9;--shadow:#0004;--p:#b8a0ef;--a:#d0cc90;--d:#ff9d72;--t:#65bdd3;--i:#8cc4a5;--viz-ink:#dae8de;--viz-grid:#32413a;--viz-link:#60746b;--lane1:#202c27;--lane2:#192420;--control:#26342e}
+*{box-sizing:border-box}html,body{margin:0;min-width:320px;font-family:'DIN Next W1G','DIN Next',Arial,sans-serif;color:var(--ink);background:var(--surface)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--link)}
+#afpg-app{background:var(--surface);color:var(--ink);min-height:100%;}
+.topbar{min-height:78px;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--top);border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;flex-direction:column;gap:4px;white-space:nowrap}.wordmark{font-size:21px;letter-spacing:.065em;font-weight:800;line-height:1.05}.wordmark-slash{color:var(--accent);padding:0 5px;font-weight:400}.brand small{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.topactions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}.snapshot-state{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-right:9px}.topactions button{border:1px solid var(--line);background:var(--control);color:var(--ink);padding:9px 12px;font-size:12px;border-radius:2px}.topactions button.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}.topactions button:hover{border-color:var(--accent)}.demo-banner{background:#ffefc9;color:#483a23;padding:11px 25px;font-size:12px;border-bottom:1px solid #e2c687}
+.layout{display:grid;grid-template-columns:239px minmax(0,1fr) 275px;min-height:720px}.filters,.inspector{background:var(--paper);padding:24px 19px;min-width:0}.filters{border-right:1px solid var(--line)}.inspector{border-left:1px solid var(--line)}.section-kicker{font-size:10px;letter-spacing:.17em;font-weight:800;color:var(--accent)}h2{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:7px 0 22px}.filters>label,.year-head label{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.065em;color:var(--muted);display:block;margin:17px 0 7px}.filters input[type=search],.filters input[type=number],.filters select{height:37px;width:100%;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:2px;padding:0 9px;font-size:12px}.year-head{display:flex;align-items:center;justify-content:space-between;margin-top:17px}.year-head label{margin:0}.year-head small{color:var(--muted);font-size:10px}.two-inputs{display:flex;gap:7px;margin:9px 0 0}.two-inputs input{min-width:0;flex:1}.dataset-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 7px;color:var(--muted);font-size:10px;letter-spacing:.055em;text-transform:uppercase;font-weight:750}.dataset-head button{background:none;border:0;padding:4px 1px;color:var(--link);text-decoration:underline;font-size:10px}.dataset-head span+div{white-space:nowrap}.dataset-list{border:1px solid var(--line);background:var(--input);padding:7px 8px;max-height:145px;overflow:auto;display:flex;flex-direction:column;gap:5px}.dataset-list label{font-size:12px;display:flex;align-items:center;gap:8px;line-height:1.35;cursor:pointer}.dataset-list input{accent-color:var(--accent)}.dataset-list .muted{font-size:11px}.layers-title{margin-top:23px}.toggle-list{display:grid;grid-template-columns:1fr;gap:9px;margin:10px 0 18px}.toggle-list label{font-size:12px;color:var(--ink);display:flex;gap:8px;align-items:center;cursor:pointer}.toggle-list input{accent-color:var(--accent)}.outline{background:transparent;border:1px solid var(--ink);color:var(--ink);height:40px;border-radius:2px}.wide{width:100%}.filter-foot{font-size:11px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px;margin-top:23px;color:var(--muted)}.filter-foot strong{color:var(--ink)}
+.stage{min-width:0;display:flex;flex-direction:column;background:var(--stage)}.viewtabs{min-height:56px;display:flex;gap:17px;align-items:stretch;padding:0 18px;border-bottom:1px solid var(--line);background:var(--paper)}.viewtabs button{background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;font-size:12px;padding:0 6px;white-space:nowrap}.viewtabs button.active{border-color:var(--accent);color:var(--ink);font-weight:800}.stage-tools{display:flex;align-items:center;gap:3px;margin-left:auto}.stage-tools button{height:33px;border:1px solid var(--line);background:var(--control);padding:0 9px;border-radius:2px;font-size:11px}.stage-tools button:hover{border-color:var(--accent)}.view-subtitle{font-size:9px;letter-spacing:.11em;color:var(--muted);align-self:center;white-space:nowrap}.viz{position:relative;flex:1;min-height:590px;background:var(--stage);overflow:hidden}#graphic{display:block;width:100%;height:100%;min-height:590px;touch-action:none}#graphic text{font-family:'DIN Next W1G','DIN Next',Arial,sans-serif;pointer-events:none}#graphic .node{cursor:pointer}#graphic .node:focus{outline:0}#graphic .node:hover circle{stroke-width:3.3!important}#graphic .link{fill:none;stroke-opacity:.68}#graphic .link.highlight{stroke:var(--accent)!important;stroke-opacity:1;stroke-width:3!important}#graphic .node.dimmed,#graphic .link.dimmed{opacity:.12}#graphic .timeline-bubble{cursor:pointer}#graphic .timeline-bubble:focus-visible{outline:0}#graphic .timeline-bubble:focus-visible circle{stroke:var(--accent);stroke-width:3}#viz-hint{position:absolute;bottom:11px;left:16px;color:var(--muted);font-size:10px;pointer-events:none;margin:0;background:var(--stage);padding-right:6px}#zoom-controls{position:absolute;right:13px;bottom:10px;display:flex;gap:2px}#zoom-controls[hidden]{display:none!important}#zoom-controls button{width:32px;height:32px;font-size:17px;border:1px solid var(--line);background:var(--control);color:var(--ink)}
+.event-panel{border-top:1px solid var(--line);background:var(--paper);padding:12px 16px}.event-panel[hidden]{display:none!important}.event-panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px}.event-panel-head span{font-size:10px;color:var(--muted)}.event-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:5px 10px;margin-top:10px;max-height:180px;overflow:auto}.event-row{border:1px solid var(--line);background:var(--input);padding:10px 11px;text-align:left;color:var(--ink);border-radius:2px;min-width:0}.event-row:hover{border-color:var(--accent)}.event-row .event-meta{display:block;font-size:10px;color:var(--muted);letter-spacing:.03em;margin-bottom:4px}.event-row .event-name{display:block;font-size:12px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.bottomline{border-top:1px solid var(--line);min-height:53px;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;gap:15px;font-size:10px;color:var(--muted)}.legend{display:flex;gap:12px;flex-wrap:wrap}.legend span{display:flex;gap:6px;align-items:center}.legend b{display:inline-block;width:9px;height:9px;border-radius:50%}.k-publication{background:var(--p)}.k-algorithm{background:var(--a)}.k-dataset{background:var(--d)}.k-technique{background:var(--t)}.k-institution{background:var(--i)}
+#details{font-size:12px;line-height:1.55;overflow-wrap:anywhere}#details h3{font-size:17px;line-height:1.4;margin:10px 0 18px}#details dl{display:grid;grid-template-columns:65px 1fr;gap:9px 8px;margin:13px 0 16px}#details dt{color:var(--muted)}#details dd{margin:0;overflow-wrap:anywhere}#details .tag{display:inline-block;border:1px solid var(--line);padding:3px 6px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}#details .linked{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}#details .linked button{display:block;background:none;border:0;color:var(--link);text-decoration:underline;text-align:left;padding:7px 0;font-size:11px;line-height:1.3}.source-links{display:flex;flex-direction:column;gap:8px;margin:12px 0 19px}.source-links a{display:block;border:1px solid var(--line);text-decoration:none;padding:8px 9px;font-size:11px;background:var(--input);font-weight:600}.source-links a:hover{border-color:var(--accent)}.muted{color:var(--muted)}.snapshot-meta{border-top:1px solid var(--line);padding-top:13px;margin-top:34px;color:var(--muted);font-size:11px;line-height:1.6}.snapshot-meta>div{font-weight:700;color:var(--ink);letter-spacing:.09em;font-size:10px}.snapshot-meta time{display:block;margin:8px 0}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);background:var(--paper);padding:13px 24px;font-size:9px;letter-spacing:.1em;color:var(--muted);gap:20px}
+#afpg-app.filters-collapsed .layout{grid-template-columns:minmax(0,1fr) 275px}#afpg-app.filters-collapsed .filters{display:none}#afpg-app.inspector-collapsed .layout{grid-template-columns:239px minmax(0,1fr)}#afpg-app.inspector-collapsed .inspector{display:none}#afpg-app.filters-collapsed.inspector-collapsed .layout{grid-template-columns:minmax(0,1fr)}
+#afpg-app:fullscreen,#afpg-app.presenting{width:100%;height:100%;background:var(--surface);overflow:auto}#afpg-app:fullscreen .layout,#afpg-app.presenting .layout{min-height:calc(100% - 110px)}#afpg-app:fullscreen .viz,#afpg-app.presenting .viz{min-height:630px}#afpg-app:fullscreen #graphic,#afpg-app.presenting #graphic{min-height:630px}#afpg-app:fullscreen .topbar,#afpg-app.presenting .topbar{min-height:66px}
+@media(max-width:1300px){.view-subtitle{display:none}.layout{grid-template-columns:210px minmax(0,1fr) 230px}.filters,.inspector{padding:22px 14px}#afpg-app.inspector-collapsed .layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:980px){.layout{grid-template-columns:220px minmax(0,1fr)}.inspector{grid-column:1/-1;display:block;border-left:0;border-top:1px solid var(--line)}#afpg-app.filters-collapsed .layout{grid-template-columns:minmax(0,1fr)}#afpg-app.inspector-collapsed .layout{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:650px){.topbar{flex-wrap:wrap}.topactions{width:100%;justify-content:flex-start}.snapshot-state{width:100%}.layout{display:block!important}.filters{border-right:0;border-bottom:1px solid var(--line)}.inspector{border-left:0;border-top:1px solid var(--line)}.viewtabs{gap:7px;padding:0 8px;flex-wrap:wrap}.stage-tools{margin-left:auto}.viz,#graphic{min-height:440px}.bottomline{flex-wrap:wrap}footer{flex-wrap:wrap}}
+/* Preserve the SVG's actual 1240:720 aspect ratio even when a long filter sidebar
+   would otherwise stretch the grid row and produce enormous empty space. */
+.layout{align-items:start}.stage{align-self:start}.viz{flex:none;aspect-ratio:1240/720;min-height:0}#graphic{height:auto;min-height:0;aspect-ratio:1240/720}#afpg-app:fullscreen .viz,#afpg-app.presenting .viz{min-height:0}#afpg-app:fullscreen #graphic,#afpg-app.presenting #graphic{min-height:0}
+
+#graphic .genealogy-node{cursor:pointer;}#graphic .genealogy-node:focus-visible circle:first-child{stroke:var(--accent);stroke-width:3;}
+
+/* v0.5: fast visibility controls and presentation-friendly physics */
+.stage-tools .quick-active{border-color:var(--accent);color:var(--ink);background:var(--dim)}
+.stage-tools button[aria-pressed="false"]{color:var(--muted)}
+.filters .physics-switch{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;line-height:1.4;text-transform:none;letter-spacing:0;margin:22px 0 12px;color:var(--ink);cursor:pointer}
+.physics-switch input{accent-color:var(--accent);width:16px;height:16px}
+#relayout{height:34px;font-size:11px}
+#graphic .node{touch-action:none}
+@media(max-width:1150px){.stage-tools{flex-wrap:wrap;justify-content:flex-end;max-width:285px;gap:2px}.stage-tools button{font-size:10px;padding:0 5px;height:28px}}
+
+/* v0.7.5: full-height genealogy with native vertical scroll, never paginated. */
+.viz.genealogy-scroll{height:min(76vh,920px);min-height:450px;aspect-ratio:auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;}
+.viz.genealogy-scroll #graphic{display:block;width:100%;height:auto!important;aspect-ratio:auto;min-height:0;touch-action:auto;}
+.viz.genealogy-scroll #viz-hint{position:sticky;bottom:0;display:inline-block;left:10px;padding:5px 8px;}
+#graphic .genealogy-derivation:focus-visible{stroke:var(--accent);stroke-width:6;}
+@media(max-width:650px){.viz.genealogy-scroll{height:70vh;min-height:420px}}
+
+/* Dataset provenance precedes graph-neighbor metadata in the inspector. */
+#details .basis-record{margin:16px 0;padding:12px 9px;border:1px solid var(--line);background:var(--input)}
+#details .basis-record>strong{display:block;margin-bottom:10px;font-size:10px;letter-spacing:.055em}
+#details .provenance-record{margin:8px 0;font-size:11px;line-height:1.6}
+#details .provenance-record>a,#details .relationship>a{margin-left:5px;font-size:10px;color:var(--link)}
+#details .relationship{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 5px}
+#details .relationship button{max-width:100%;overflow-wrap:anywhere}
+
+/* Public view: export shortcuts are intentionally hidden; published HTML and data remain technically saveable. */
+.topactions #download-svg,.topactions #download-png,.topactions #download-json{display:none}
+</style>
+</head>
+<body>
+<div id="afpg-app">
+  <header class="topbar">
+    <div class="brand"><span class="wordmark">AFPG<span class="wordmark-slash">/</span>ATLAS</span><small>Research networks · chronology · dataset genealogies</small></div>
+    <div class="topactions">
+      <span class="snapshot-state" id="snapshot-state">LOADING</span>
+      <button type="button" id="theme-toggle" title="Switch between light and dark" aria-label="Switch theme">◐ Theme</button>
+      <button type="button" id="presentation-toggle" class="presentation-btn" title="Presentation / fullscreen mode">⛶ Present</button>
+      <button type="button" id="download-svg" class="primary" title="Download editable vector graphic">SVG ↓</button>
+      <button type="button" id="download-png" title="High-resolution PNG export">PNG 4× ↓</button>
+      <button type="button" id="download-json" title="Download the filtered graph as JSON">Data ↓</button>
+    </div>
+  </header>
+  <div class="demo-banner" id="demo-banner" hidden>DEMONSTRATION DATA — replace graph.json with a curated export. No live Neo4j connection is exposed in this page.</div>
+  <div class="layout">
+    <aside class="filters" aria-label="Graph controls">
+      <div class="section-kicker">01 / FILTERS</div>
+      <h2>Selection</h2>
+      <label for="search">Search</label><input id="search" type="search" placeholder="Paper, model, author…" autocomplete="off">
+      <label for="dataset">Focus on dataset</label><select id="dataset"><option value="">All datasets</option></select>
+      <div class="dataset-head"><span>Visible datasets</span><div><button id="datasets-all" type="button">All</button><span>/</span><button id="datasets-none" type="button">None</button></div></div>
+      <div id="dataset-checks" class="dataset-list" aria-label="Choose visible datasets"><span class="muted">Loading…</span></div>
+      <label for="technique">Method / technique</label><select id="technique"><option value="">All techniques</option></select>
+      <label for="representation">Spatial representation</label><select id="representation"><option value="">All representations</option></select>
+      <label for="country">Country</label><select id="country"><option value="">All countries</option></select>
+      <label for="institution">Institution (choose “Hide all” to remove institutions)</label><select id="institution"><option value="">All institutions</option></select>
+      <label for="author">Author (choose “Hide all” to remove authors)</label><select id="author"><option value="">All authors</option></select>
+      <label for="role">Publication role</label><select id="role"><option value="">All roles</option></select>
+      <label for="review-status">Publication status</label><select id="review-status"><option value="">All included</option><option value="verified">Verified only</option><option value="candidate">Candidates only</option></select>
+      <div class="year-head"><label for="from-year">Publication period</label><small id="year-label">—</small></div>
+      <div class="two-inputs"><input id="from-year" type="number" min="1800" max="2100" step="1" aria-label="Start year"><input id="to-year" type="number" min="1800" max="2100" step="1" aria-label="End year"></div>
+      <label class="physics-switch"><input id="spring-physics" type="checkbox" checked> Elastic physics (drag response)</label><button type="button" id="relayout" class="outline wide">↻ Rearrange network</button>
+      <label for="mode">Network layout</label><select id="mode"><option value="cluster">Star / organic (Neo4j-like)</option><option value="hierarchical">Hierarchical / layered (all data)</option><option value="forest">Dataset hierarchy / all families (top-down)</option><option value="tree">Single focus / one branch (top-down)</option><option value="radial">Dataset-centered</option><option value="chronological">Ordered by year</option></select>
+      <div id="tree-root-wrap" hidden><label for="tree-root">Hierarchy root (paper / model / dataset)</label><select id="tree-root"><option value="">Loading…</option></select><p class="filter-foot">Single-root view. For all dataset trees with datasets at the top, select Dataset hierarchy / all families.</p></div>
+      <label for="network-visibility">Network elements</label><select id="network-visibility"><option value="connected">Connected nodes only (recommended)</option><option value="all">All nodes (including unclassified papers)</option></select>
+      <label class="physics-switch"><input id="catalogue-datasets" type="checkbox" checked> Include documented dataset catalogue</label>
+      <label for="timeline-scale">Chronology grouping</label><select id="timeline-scale"><option value="auto">Automatic (readable)</option><option value="year">Individual years</option><option value="five">5-year intervals</option><option value="decade">Decades</option></select>
+      <div class="dataset-head layers-title"><span>Visible graph layers</span></div>
+      <div class="toggle-list">
+        <label><input type="checkbox" id="show-publications" checked> Publications</label>
+        <label><input type="checkbox" id="show-algorithms" checked> Models / algorithms</label>
+        <label><input type="checkbox" id="show-datasets" checked> Datasets</label>
+        <label><input type="checkbox" id="show-techniques" checked> Techniques</label>
+        <label><input type="checkbox" id="show-representations" checked> Representations</label>
+        <label><input type="checkbox" id="show-authors" checked> Authors</label>
+        <label><input type="checkbox" id="show-institutions" checked> Institutions</label>
+        <label><input type="checkbox" id="show-countries"> Countries</label>
+        <label><input type="checkbox" id="show-citations"> Citation links</label>
+        <label><input type="checkbox" id="show-relationship-labels"> Relationship labels &amp; arrows</label>
+        <label><input type="checkbox" id="show-labels" checked> Node labels</label>
+      </div>
+      <button id="reset" type="button" class="outline wide">Reset filters ↺</button>
+      <p class="filter-foot"><strong>Verified ≠ discovered.</strong><br>Public snapshots contain curated publications and relationships. Private previews may include unreviewed candidates.</p>
+    </aside>
+    <main class="stage">
+      <nav class="viewtabs" aria-label="Views">
+        <button type="button" class="active" data-view="network" aria-pressed="true">Network</button>
+        <button type="button" data-view="timeline" aria-pressed="false">Chronology</button>
+        <button type="button" data-view="genealogy" aria-pressed="false">Genealogy</button>
+        <div class="stage-tools"><button id="toggle-filters" type="button" title="Show or hide the filter panel">☷ Filters</button><button id="toggle-inspector" type="button" title="Show or hide inspector">▣ Details</button></div>
+        <span id="view-subtitle" class="view-subtitle">RELATIONAL OVERVIEW</span>
+      </nav>
+      <section class="viz" id="visualization" aria-label="Interactive AFPG graph">
+        <svg id="graphic" viewBox="0 0 1240 720" role="img" aria-label="AFPG graph. Select a node for details."></svg>
+        <p id="viz-hint">Select an entity to inspect · Drag to reposition · Scroll to zoom</p>
+        <div id="zoom-controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset zoom">⌂</button></div>
+      </section>
+      <section id="timeline-events" class="event-panel" hidden>
+        <div class="event-panel-head"><strong id="event-summary">Chronological index</strong><span>Choose a year and category above to inspect the entries</span></div>
+        <div id="event-list" class="event-list" role="list"></div>
+      </section>
+      <div class="bottomline"><div id="result-count">Loading…</div><div class="legend"><span><b class="k-publication"></b>Publications</span><span><b class="k-algorithm"></b>Models</span><span><b class="k-dataset"></b>Datasets</span><span><b class="k-technique"></b>Techniques</span><span><b class="k-institution"></b>Institutions</span></div></div>
+    </main>
+    <aside class="inspector" aria-label="Selection details">
+      <div class="section-kicker">02 / INSPECT</div><h2>Inspector</h2>
+      <div id="details"><p class="muted">Click a node or chronological group to inspect its source record and connected entities.</p></div>
+      <div class="snapshot-meta"><div>DATA SNAPSHOT</div><time id="updated-time">—</time><p>Public research preview based on a 28 October 2026 snapshot. Only publications marked verified at the time are included; candidate research records are not publicly shown. Bibliographic status does not independently validate every graph relationship. DOI and OpenAlex links point to the original records.</p></div>
+    </aside>
+  </div>
+  <footer><span>AFPG ATLAS · RESEARCH VISUALIZATION</span><span>RESEARCH PREVIEW · SNAPSHOT 28 OCT 2026 · NO LIVE DATABASE CONNECTION</span></footer>
+</div>
+<script>window.AFPG_EMBEDDED_SNAPSHOT={"schema_version":"1.1","project":"AFPG Atlas","generated_at":"2026-10-28T23:54:11+00:00","visibility":"public_curated","demo":false,"methodology":"Research preview exported from 28 October 2026 private snapshot. Includes only publications marked verified in that snapshot and their supported nodes and relations; other discovered candidate publications are excluded. Bibliographic verification status is not an independent peer review of each knowledge-graph relationship. No live Neo4j connection.","nodes":[{"id":"3d-front","type":"Dataset","label":"3D-FRONT","year":null,"first_release_year":2021,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://openaccess.thecvf.com/content/ICCV2021/html/Fu_3D-FRONT_3D_Furnished_Rooms_With_layOuts_and_semaNTics_ICCV_2021_paper.html","afpg_scope":"related","dataset_type":"furnished_indoor_3d_scenes","access_notes":"Refer to original 3D-FRONT dataset terms.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"6,813 CAD houses / 18,968 furnished rooms","year_note":null},{"id":"CN","type":"Country","label":"CN","year":null,"first_release_year":null,"country_code":"CN","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"KR","type":"Country","label":"KR","year":null,"first_release_year":null,"country_code":"KR","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"NL","type":"Country","label":"NL","year":null,"first_release_year":null,"country_code":"NL","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"SG","type":"Country","label":"SG","year":null,"first_release_year":null,"country_code":"SG","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"building-boundary","type":"Representation","label":"Building Boundary","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"catalogue-paper:cubicasa5k","type":"Publication","label":"CubiCasa5K: A Dataset and an Improved Multi-Task Model for Floorplan Image Analysis","year":2019,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset","methodological"],"source_url":"https://arxiv.org/abs/1904.01920","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"catalogue-paper:floorplancad","type":"Publication","label":"FloorPlanCAD: A Large-Scale CAD Drawing Dataset for Panoptic Symbol Spotting","year":2021,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset"],"source_url":"https://floorplancad.github.io/","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"catalogue-paper:houseexpo","type":"Publication","label":"HouseExpo: A Large-scale 2D Indoor Layout Dataset for Learning-based Algorithms on Mobile Robots","year":2019,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset"],"source_url":"https://arxiv.org/abs/1903.09845","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"catalogue-paper:structured3d","type":"Publication","label":"Structured3D: A Large Photo-realistic Dataset for Structured 3D Modeling","year":2020,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset"],"source_url":"https://structured3d-dataset.org/","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"catalogue-paper:zind","type":"Publication","label":"Zillow Indoor Dataset: Annotated Floor Plans With 360\u00b0 Panoramas and 3D Room Layouts","year":2021,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset"],"source_url":"https://openaccess.thecvf.com/content/CVPR2021/html/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.html","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"cnn","type":"Technique","label":"Convolutional Neural Network","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"cubicasa5k","type":"Dataset","label":"CubiCasa5K","year":null,"first_release_year":2019,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://github.com/CubiCasa/CubiCasa5k","afpg_scope":"related","dataset_type":"floorplan_image_analysis","access_notes":"Public research release; see repository license and dataset terms.","curation_status":"source_checked","dataset_doi":"10.5281/zenodo.2613547","dataset_size":"5,000 annotated floor-plan images; \u003e80 object classes","year_note":null},{"id":"doi:10.1007/978-3-031-73636-0_4","type":"Publication","label":"MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes","year":2024,"first_release_year":null,"country_code":null,"doi":"10.1007/978-3-031-73636-0_4","openalex_id":"https://openalex.org/W4404025118","review_status":"verified","inclusion_type":null,"publication_roles":["dataset","methodological"],"source_url":"https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7514_ECCV_2024_paper.php","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"doi:10.1109/iccv48922.2021.01075","type":"Publication","label":"3D-FRONT: 3D Furnished Rooms with layOuts and semaNTics","year":2021,"first_release_year":null,"country_code":null,"doi":"10.1109/iccv48922.2021.01075","openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset"],"source_url":"https://openaccess.thecvf.com/content/ICCV2021/html/Fu_3D-FRONT_3D_Furnished_Rooms_With_layOuts_and_semaNTics_ICCV_2021_paper.html","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"doi:10.1145/3355089.3356556","type":"Publication","label":"Data-driven interior plan generation for residential buildings","year":2019,"first_release_year":null,"country_code":null,"doi":"10.1145/3355089.3356556","openalex_id":"https://openalex.org/W2986336497","review_status":"verified","inclusion_type":null,"publication_roles":["dataset","model"],"source_url":"https://ustc-gcl-f.github.io/projects/DeepLayout/index.html","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"doi:10.1145/3386569.3392391","type":"Publication","label":"Graph2Plan: Learning Floorplan Generation from Layout Graphs","year":2020,"first_release_year":null,"country_code":null,"doi":"10.1145/3386569.3392391","openalex_id":null,"review_status":"verified","inclusion_type":"core","publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"doi:10.18653/v1/2023.acl-long.820","type":"Publication","label":"Tell2Design: A Dataset for Language-Guided Floor Plan Generation","year":2023,"first_release_year":null,"country_code":null,"doi":"10.18653/v1/2023.acl-long.820","openalex_id":"https://openalex.org/W4385572294","review_status":"verified","inclusion_type":null,"publication_roles":["dataset","methodological","model"],"source_url":"https://aclanthology.org/2023.acl-long.820/","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"doi:10.52202/068431-0433","type":"Publication","label":"ProcTHOR: Large-Scale Embodied AI Using Procedural Generation","year":2022,"first_release_year":null,"country_code":null,"doi":"10.52202/068431-0433","openalex_id":null,"review_status":"verified","inclusion_type":"contextual","publication_roles":["dataset","methodological","model"],"source_url":"https://proceedings.neurips.cc/paper_files/paper/2022/hash/27c546ab1e4f1d7d638e6a8dfbad9a07-Abstract-Conference.html","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"floorplancad","type":"Dataset","label":"FloorPlanCAD","year":null,"first_release_year":2021,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://floorplancad.github.io/","afpg_scope":"related","dataset_type":"cad_floorplan_symbol_annotations","access_notes":"Research release, some drawing rights restricted; consult project licensing.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"15,663 CAD drawings in updated 2021 release","year_note":null},{"id":"gnn","type":"Technique","label":"Graph Neural Network","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"graph2plan","type":"Algorithm","label":"Graph2Plan","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"houseexpo","type":"Dataset","label":"HouseExpo","year":null,"first_release_year":2019,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://arxiv.org/abs/1903.09845","afpg_scope":"related","dataset_type":"two_dimensional_indoor_layouts","access_notes":"Dataset and Pseudo-SLAM code shared by authors.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"35,126 floor plans covering 252,550 rooms","year_note":null},{"id":"https://openalex.org/A5000841004","type":"Person","label":"Xiao\u2010Ming Fu","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5007611866","type":"Person","label":"Sam Conrad Joyce","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5015183444","type":"Person","label":"Jane W. Z. Lu","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5032684219","type":"Person","label":"Yuntae Jeon","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5041477904","type":"Person","label":"Yu-Hao Qi","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5051640038","type":"Person","label":"Sicong Leng","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5056474364","type":"Person","label":"Michael Franzen","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5067704496","type":"Person","label":"Matthias Standfest","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5071762332","type":"Person","label":"Seyran Khademi","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5071864357","type":"Person","label":"Wee Sun Lee","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5077258803","type":"Person","label":"Jan C. van Gemert","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5079426271","type":"Person","label":"Fatemeh Mostafavi","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5083069008","type":"Person","label":"Mohammed Haroon Dupty","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5089251119","type":"Person","label":"Casper van Engelenburg","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5100354789","type":"Person","label":"Yang Min Zhou","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5100360655","type":"Person","label":"Yuhan Wang","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5100635702","type":"Person","label":"Ligang Liu","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5101688422","type":"Person","label":"Rui Tang","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/A5101755674","type":"Person","label":"Wenming Wu","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I126520041","type":"Institution","label":"University of Science and Technology of China","year":null,"first_release_year":null,"country_code":"CN","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I152815399","type":"Institution","label":"Singapore University of Technology and Design","year":null,"first_release_year":null,"country_code":"SG","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I165932596","type":"Institution","label":"National University of Singapore","year":null,"first_release_year":null,"country_code":"SG","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I178232147","type":"Institution","label":"Guizhou University","year":null,"first_release_year":null,"country_code":"CN","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I3004594783","type":"Institution","label":"Institute of High Performance Computing","year":null,"first_release_year":null,"country_code":"SG","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I848706","type":"Institution","label":"Sungkyunkwan University","year":null,"first_release_year":null,"country_code":"KR","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"https://openalex.org/I98358874","type":"Institution","label":"Delft University of Technology","year":null,"first_release_year":null,"country_code":"NL","doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"layout-graph","type":"Representation","label":"Layout Graph","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"lifull-homes","type":"Dataset","label":"LIFULL HOME'S","year":null,"first_release_year":2015,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://www.nii.ac.jp/dsc/idr/lifull/","afpg_scope":"related","dataset_type":"property_listings_and_floorplan_images","access_notes":"Research use by eligible academic researchers under NII IDR access conditions.","curation_status":"source_checked","dataset_doi":"10.32130/idr.6.1","dataset_size":"2015 snapshot: ~5.33M rental listings; ~83M associated images (floor plans + interior photos)","year_note":null},{"id":"msd","type":"Dataset","label":"MSD","year":null,"first_release_year":2024,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7514_ECCV_2024_paper.php","afpg_scope":"core","dataset_type":"multi_apartment_floorplans","access_notes":"Paper, code and data publicly available (verify release/version).","curation_status":"source_checked","dataset_doi":null,"dataset_size":"5,372 floor plans covering over 18,900 apartments","year_note":null},{"id":"procedural-generation","type":"Technique","label":"Procedural Generation","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"procthor","type":"Dataset","label":"ProcTHOR-10K","year":null,"first_release_year":2022,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://procthor.allenai.org/","afpg_scope":"related","dataset_type":"procedurally_generated_3d_houses","access_notes":"Open-source framework + ProcTHOR-10K distribution.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"10,000 procedurally generated interactive houses","year_note":null},{"id":"procthor-generator","type":"Algorithm","label":"ProcTHOR Procedural Generator","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://papers.nips.cc/paper/2022/hash/27c546ab1e4f1d7d638e6a8dfbad9a07-Abstract-Conference.html","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"raster-floorplan","type":"Representation","label":"Raster Floor Plan","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"room-bounding-boxes","type":"Representation","label":"Room Bounding Boxes","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"rplan","type":"Dataset","label":"RPLAN","year":null,"first_release_year":2019,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://ustc-gcl-f.github.io/projects/DeepLayout/index.html","afpg_scope":"core","dataset_type":"annotated_residential_floorplans","access_notes":"Research dataset; check original project availability and terms.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"More than 80,000 residential floor plans","year_note":null},{"id":"seq2seq","type":"Technique","label":"Sequence-to-Sequence Model","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":null,"afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"structured3d","type":"Dataset","label":"Structured3D","year":null,"first_release_year":2020,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://structured3d-dataset.org/","afpg_scope":"related","dataset_type":"synthetic_3d_room_structure","access_notes":"Access subject to Structured3D terms / agreement.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"3,500 house designs with structural annotations","year_note":null},{"id":"swiss-dwellings","type":"Dataset","label":"Swiss Dwellings","year":null,"first_release_year":2023,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://archilyse.standfest.science/swiss-dwellings","afpg_scope":"related","dataset_type":"architectural_geometry","access_notes":"Open source dataset; check version and CC BY terms.","curation_status":"source_checked","dataset_doi":"10.5281/zenodo.7788422","dataset_size":"Swiss building/apartment geometry and contextual simulation measurements","year_note":null},{"id":"tell2design","type":"Dataset","label":"Tell2Design","year":null,"first_release_year":2023,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://aclanthology.org/2023.acl-long.820/","afpg_scope":"core","dataset_type":"text_conditioned_floorplans","access_notes":"Check official dataset and license/release.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"More than 80,000 floor plans with natural-language instructions","year_note":null},{"id":"tell2design-seq2seq-baseline","type":"Algorithm","label":"Tell2Design Seq2Seq baseline","year":null,"first_release_year":null,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://aclanthology.org/2023.acl-long.820/","afpg_scope":null,"dataset_type":null,"access_notes":null,"curation_status":null,"dataset_doi":null,"dataset_size":null,"year_note":null},{"id":"zind","type":"Dataset","label":"Zillow Indoor Dataset (ZInD)","year":null,"first_release_year":2021,"country_code":null,"doi":null,"openalex_id":null,"review_status":null,"inclusion_type":null,"publication_roles":[],"source_url":"https://openaccess.thecvf.com/content/CVPR2021/html/Cruz_Zillow_Indoor_Dataset_Annotated_Floor_Plans_With_360deg_Panoramas_and_CVPR_2021_paper.html","afpg_scope":"related","dataset_type":"annotated_house_layouts_and_panoramas","access_notes":"Refer to original Zillow dataset terms.","curation_status":"source_checked","dataset_doi":null,"dataset_size":"1,524 real homes and 71,474 panoramas; annotated 2D/3D floor plans","year_note":null}],"edges":[{"source":"catalogue-paper:cubicasa5k","target":"cubicasa5k","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"catalogue-paper:floorplancad","target":"floorplancad","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"catalogue-paper:houseexpo","target":"houseexpo","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"catalogue-paper:structured3d","target":"structured3d","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"catalogue-paper:zind","target":"zind","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"doi:10.1007/978-3-031-73636-0_4","target":"msd","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"doi:10.1109/iccv48922.2021.01075","target":"3d-front","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"doi:10.1145/3355089.3356556","target":"rplan","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"doi:10.1145/3386569.3392391","target":"graph2plan","type":"INTRODUCES","role":null,"publication_id":null},{"source":"doi:10.18653/v1/2023.acl-long.820","target":"tell2design-seq2seq-baseline","type":"INTRODUCES","role":null,"publication_id":null},{"source":"doi:10.18653/v1/2023.acl-long.820","target":"tell2design","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"doi:10.52202/068431-0433","target":"procthor-generator","type":"INTRODUCES","role":null,"publication_id":null},{"source":"doi:10.52202/068431-0433","target":"procthor","type":"INTRODUCES_DATASET","role":null,"publication_id":null},{"source":"graph2plan","target":"rplan","type":"TRAINED_ON","role":null,"publication_id":null},{"source":"graph2plan","target":"building-boundary","type":"USES_REPRESENTATION","role":"input","publication_id":null},{"source":"graph2plan","target":"layout-graph","type":"USES_REPRESENTATION","role":"input","publication_id":null},{"source":"graph2plan","target":"raster-floorplan","type":"USES_REPRESENTATION","role":"intermediate_output","publication_id":null},{"source":"graph2plan","target":"room-bounding-boxes","type":"USES_REPRESENTATION","role":"output","publication_id":null},{"source":"graph2plan","target":"cnn","type":"USES_TECHNIQUE","role":null,"publication_id":null},{"source":"graph2plan","target":"gnn","type":"USES_TECHNIQUE","role":null,"publication_id":null},{"source":"https://openalex.org/A5000841004","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5007611866","target":"https://openalex.org/I152815399","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5007611866","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5015183444","target":"https://openalex.org/I152815399","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5015183444","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5032684219","target":"https://openalex.org/I848706","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1007/978-3-031-73636-0_4"},{"source":"https://openalex.org/A5032684219","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5041477904","target":"https://openalex.org/I126520041","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1145/3355089.3356556"},{"source":"https://openalex.org/A5041477904","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5051640038","target":"https://openalex.org/I152815399","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5051640038","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5056474364","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5067704496","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5071762332","target":"https://openalex.org/I98358874","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1007/978-3-031-73636-0_4"},{"source":"https://openalex.org/A5071762332","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5071864357","target":"https://openalex.org/I165932596","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5071864357","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5077258803","target":"https://openalex.org/I98358874","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1007/978-3-031-73636-0_4"},{"source":"https://openalex.org/A5077258803","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5079426271","target":"https://openalex.org/I98358874","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1007/978-3-031-73636-0_4"},{"source":"https://openalex.org/A5079426271","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5083069008","target":"https://openalex.org/I165932596","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5083069008","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5089251119","target":"https://openalex.org/I98358874","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1007/978-3-031-73636-0_4"},{"source":"https://openalex.org/A5089251119","target":"doi:10.1007/978-3-031-73636-0_4","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5100354789","target":"https://openalex.org/I3004594783","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.18653/v1/2023.acl-long.820"},{"source":"https://openalex.org/A5100354789","target":"doi:10.18653/v1/2023.acl-long.820","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5100360655","target":"https://openalex.org/I178232147","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1145/3355089.3356556"},{"source":"https://openalex.org/A5100360655","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5100635702","target":"https://openalex.org/I126520041","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1145/3355089.3356556"},{"source":"https://openalex.org/A5100635702","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5101688422","target":"https://openalex.org/I178232147","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1145/3355089.3356556"},{"source":"https://openalex.org/A5101688422","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/A5101755674","target":"https://openalex.org/I126520041","type":"AFFILIATED_WITH","role":null,"publication_id":"doi:10.1145/3355089.3356556"},{"source":"https://openalex.org/A5101755674","target":"doi:10.1145/3355089.3356556","type":"AUTHORED","role":null,"publication_id":null},{"source":"https://openalex.org/I126520041","target":"CN","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I152815399","target":"SG","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I165932596","target":"SG","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I178232147","target":"CN","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I3004594783","target":"SG","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I848706","target":"KR","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"https://openalex.org/I98358874","target":"NL","type":"LOCATED_IN","role":null,"publication_id":null},{"source":"msd","target":"swiss-dwellings","type":"DERIVED_FROM","role":null,"publication_id":null},{"source":"procthor-generator","target":"procthor","type":"PRODUCES_DATASET","role":null,"publication_id":null},{"source":"procthor-generator","target":"procedural-generation","type":"USES_TECHNIQUE","role":null,"publication_id":null},{"source":"tell2design-seq2seq-baseline","target":"tell2design","type":"EVALUATED_ON","role":null,"publication_id":null},{"source":"tell2design-seq2seq-baseline","target":"seq2seq","type":"USES_TECHNIQUE","role":null,"publication_id":null}],"counts":{"nodes":64,"edges":67,"publications":11}};</script><script>/* AFPG Atlas public explorer v0.7.5. Static export only; no credentials or database queries in the browser. */
+(()=>{
+'use strict';
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const types=['Publication','Algorithm','Dataset','Technique','Representation','Person','Institution','Country'];
+const basePalette={Publication:'#8272bd',Algorithm:'#a7a276',Dataset:'#f08058',Technique:'#4b9ead',Representation:'#bcae66',Person:'#92a5a0',Institution:'#7a9e86',Country:'#7897c9'};
+const darkPalette={...basePalette,Publication:'#b8a0ef',Algorithm:'#d0cc90',Dataset:'#ff9d72',Technique:'#65bdd3',Representation:'#dbca7e',Person:'#a3b9b1',Institution:'#8cc4a5',Country:'#99bdf0'};
+const controlId={Publication:'show-publications',Algorithm:'show-algorithms',Dataset:'show-datasets',Technique:'show-techniques',Representation:'show-representations',Person:'show-authors',Institution:'show-institutions',Country:'show-countries'};
+const $svg=(tag,attrs={},content)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(content!==undefined)el.textContent=String(content);return el;};
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=n=>n?.label||n?.id||'Unknown';
+const short=(s,max=22)=>String(s).length>max?String(s).slice(0,max-1)+'…':String(s);
+const norm=v=>String(v||'').toLowerCase().trim();
+const unique=arr=>[...new Set(arr)].sort((a,b)=>String(a).localeCompare(String(b)));
+const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const storedTheme=(()=>{try{return localStorage.getItem('afpg_theme');}catch{return null;}})();
+const state={data:null,view:'network',nodes:[],edges:[],pubs:[],selected:null,positions:{},zoom:1,panX:0,panY:0,dragging:null,panning:null,visibleDatasets:null,cohort:null,eventGroups:[],theme:storedTheme==='dark'?'dark':'light',simFrame:0,simVel:{},simStep:0,activeDrag:null};
+function colors(){return state.theme==='dark'?darkPalette:basePalette;}
+function limit(v,min,max){return Math.min(max,Math.max(min,v));}
+function selectedTypes(){return new Set(types.filter(type=>$(controlId[type]).checked));}
+function authorsOf(pubid,edges){return new Set(edges.filter(e=>e.type==='AUTHORED'&&e.target===pubid).map(e=>e.source));}
+function institutionsOf(pubid,edges){const as=authorsOf(pubid,edges);return new Set(edges.filter(e=>e.type==='AFFILIATED_WITH'&&as.has(e.source)&&(!e.publication_id||e.publication_id===pubid)).map(e=>e.target));}
+function relatedConcepts(pubid,edges,map){const alg=edges.filter(e=>['INTRODUCES','DOCUMENTS'].includes(e.type)&&e.source===pubid&&map.get(e.target)?.type==='Algorithm').map(e=>e.target);
+const direct=edges.filter(e=>e.source===pubid&&['INTRODUCES_DATASET','DISCUSSES'].includes(e.type)).map(e=>e.target);
+const tech=edges.filter(e=>alg.includes(e.source)&&['TRAINED_ON','FINETUNED_ON','EVALUATED_ON','RETRIEVES_FROM','PRODUCES_DATASET','USES_DATASET','USES_TECHNIQUE','USES_REPRESENTATION','USES_MODEL'].includes(e.type)).map(e=>e.target);
+return new Set([...alg,...direct,...tech]);}
+function yearNumber(y){const n=Number(y);return Number.isInteger(n)&&n>=1800&&n<=2100?n:null;}
+async function loadSnapshot(){try{
+const d=window.AFPG_EMBEDDED_SNAPSHOT||await(async()=>{const r=await fetch('graph.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})();
+if(!Array.isArray(d.nodes)||!Array.isArray(d.edges))throw new Error('Invalid graph.json format');
+const nodeIds=new Set(d.nodes.map(n=>n.id));d.edges=d.edges.filter(e=>nodeIds.has(e.source)&&nodeIds.has(e.target));
+state.data=d;$('snapshot-state').textContent=d.visibility==='private_preview'?'PRIVATE PREVIEW':d.demo?'DEMO PREVIEW':d.visibility==='public_curated'?'PUBLIC RESEARCH PREVIEW':'CURATED SNAPSHOT';
+$('updated-time').textContent=d.generated_at?new Date(d.generated_at).toLocaleString():'Unknown';$('demo-banner').hidden=!d.demo;
+populateControls();render();}catch(e){$('snapshot-state').textContent='NO DATA';$('result-count').textContent='Unable to load graph snapshot: '+e.message;}}
+function populateControls(){const d=state.data,map=new Map(d.nodes.map(n=>[n.id,n]));const years=d.nodes.filter(n=>n.type==='Publication').map(n=>yearNumber(n.year)).filter(Number.isInteger);
+const min=years.length?Math.min(...years):1950,max=years.length?Math.max(...years):2026;
+if(!$('from-year').dataset.initialized){$('from-year').value=min;$('to-year').value=max;$('from-year').dataset.initialized='yes';}
+$('year-label').textContent=`${min}–${max}`;
+function setOptions(id,type,initial){const el=$(id),prev=el.value;const values=unique(d.nodes.filter(n=>n.type===type).map(n=>type==='Country'?n.country_code||n.id:label(n)));
+const canHide=['author','institution'].includes(id);
+el.replaceChildren(new Option(initial,''),...(canHide?[new Option('None · Hide all','__none__')]:[]),...values.map(x=>new Option(x,x)));
+el.value=(values.includes(prev)|| (canHide&&prev==='__none__'))?prev:'';}
+// Focus roots with published algorithms and datasets; retaining prior selection.
+const roots=[];const introEdges=d.edges.filter(e=>['INTRODUCES','DOCUMENTS'].includes(e.type)&&map.get(e.source)?.type==='Publication'&&map.get(e.target)?.type==='Algorithm');
+for(const e of introEdges){const p=map.get(e.source);if(p)roots.push({id:p.id,label:`${label(p)} (${p.year||'n.d.'})`});}
+for(const n of d.nodes.filter(n=>n.type==='Algorithm'))if(!introEdges.some(e=>e.target===n.id))roots.push({id:n.id,label:`${label(n)} · model`});
+for(const n of d.nodes.filter(n=>n.type==='Dataset'))roots.push({id:n.id,label:`${label(n)} · dataset`});
+const rootSelect=$('tree-root'),oldRoot=rootSelect.value;
+roots.sort((a,b)=>a.label.localeCompare(b.label));
+rootSelect.replaceChildren(...roots.map(r=>new Option(r.label,r.id)));
+const graph2plan=roots.find(r=>r.id.toLowerCase().includes('3386569.3392391'))||roots.find(r=>r.id==='graph2plan');
+rootSelect.value=roots.some(r=>r.id===oldRoot)?oldRoot:(graph2plan?.id||roots[0]?.id||'');
+setOptions('dataset','Dataset','All datasets');setOptions('technique','Technique','All techniques');setOptions('representation','Representation','All representations');setOptions('country','Country','All countries');setOptions('institution','Institution','All institutions');setOptions('author','Person','All authors');
+const roles=unique(d.nodes.filter(n=>n.type==='Publication').flatMap(n=>n.publication_roles||[]));const prev=$('role').value;$('role').replaceChildren(new Option('All roles',''),...roles.map(x=>new Option(x,x)));$('role').value=roles.includes(prev)?prev:'';
+const datasets=d.nodes.filter(n=>n.type==='Dataset').sort((a,b)=>label(a).localeCompare(label(b)));
+if(state.visibleDatasets===null)state.visibleDatasets=new Set(datasets.map(x=>x.id));else for(const ds of datasets)if(!state.visibleDatasets.has(ds.id)&&!state.visibleDatasetsRemoved?.has(ds.id))state.visibleDatasets.add(ds.id);
+const box=$('dataset-checks');box.replaceChildren();if(!datasets.length)box.textContent='No dataset nodes yet.';
+for(const ds of datasets){const item=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=state.visibleDatasets.has(ds.id);input.setAttribute('aria-label','Show '+label(ds));input.addEventListener('change',()=>{if(input.checked)state.visibleDatasets.add(ds.id);else {state.visibleDatasets.delete(ds.id);(state.visibleDatasetsRemoved??=new Set()).add(ds.id);}render();});item.append(input,document.createTextNode(label(ds)));box.append(item);}
+}
+function filteredGraph(){const raw=state.data.nodes,edges=state.data.edges,map=new Map(raw.map(n=>[n.id,n]));const q=norm($('search').value),ds=$('dataset').value,tech=$('technique').value,rep=$('representation').value,country=$('country').value,inst=$('institution').value,author=$('author').value,role=$('role').value,status=$('review-status').value;
+const from=limit(Number($('from-year').value)||1800,1800,2100),to=limit(Number($('to-year').value)||2100,1800,2100);const ymin=Math.min(from,to),ymax=Math.max(from,to);
+let pubs=raw.filter(p=>{if(p.type!=='Publication')return false;const y=yearNumber(p.year);if(y!==null&&(y<ymin||y>ymax))return false;if(role&&!(p.publication_roles||[]).includes(role))return false;if(status&&p.review_status!==status)return false;
+const term=relatedConcepts(p.id,edges,map);const ids=[...term];
+if(ds&&!ids.some(id=>map.get(id)?.type==='Dataset'&&label(map.get(id))===ds))return false;
+if(tech&&!ids.some(id=>map.get(id)?.type==='Technique'&&label(map.get(id))===tech))return false;
+if(rep&&!ids.some(id=>map.get(id)?.type==='Representation'&&label(map.get(id))===rep))return false;
+const authorIDs=authorsOf(p.id,edges),instIDs=institutionsOf(p.id,edges);
+if(author&&author!=='__none__'&&![...authorIDs].some(id=>label(map.get(id))===author))return false;
+if(inst&&inst!=='__none__'&&![...instIDs].some(id=>label(map.get(id))===inst))return false;
+if(country){let countryFound=false;for(const id of instIDs){const place=map.get(id);if(place?.country_code===country)countryFound=true;for(const e of edges)if(e.type==='LOCATED_IN'&&e.source===id&&(map.get(e.target)?.country_code===country||e.target===country))countryFound=true;}if(!countryFound)return false;}
+if(q){let texts=[label(p),String(p.year||'')];for(const id of [...term,...authorIDs,...instIDs])texts.push(label(map.get(id)));if(!texts.some(x=>norm(x).includes(q)))return false;}
+return true;}).slice(0,300);
+const pubIDs=new Set(pubs.map(p=>p.id)),included=new Set(pubIDs);
+if($('catalogue-datasets').checked)for(const n of raw)if(n.type==='Dataset'&&n.curation_status==='source_checked'&&state.visibleDatasets.has(n.id))included.add(n.id);
+for(const e of edges){if(pubIDs.has(e.source)&&['INTRODUCES','DOCUMENTS','INTRODUCES_DATASET','DISCUSSES'].includes(e.type))included.add(e.target);if(e.type==='AUTHORED'&&pubIDs.has(e.target))included.add(e.source);}
+for(const e of edges){if(included.has(e.source)&&['TRAINED_ON','FINETUNED_ON','EVALUATED_ON','RETRIEVES_FROM','PRODUCES_DATASET','USES_DATASET','USES_TECHNIQUE','USES_REPRESENTATION','USES_MODEL','DERIVED_FROM'].includes(e.type))included.add(e.target);}
+for(const e of edges){if(included.has(e.source)&&['AFFILIATED_WITH','LOCATED_IN'].includes(e.type))included.add(e.target);}
+let nodes=raw.filter(n=>included.has(n.id)&&selectedTypes().has(n.type)&&((n.type!=='Dataset')||state.visibleDatasets.has(n.id)));
+const ids=new Set(nodes.map(n=>n.id));let selectedEdges=edges.filter(e=>ids.has(e.source)&&ids.has(e.target)&&(e.type!=='CITES'||$('show-citations').checked));
+// If authors are hidden, institutions can still be explored with a clearly DERIVED
+// publication -> institution link, reconstructed from publication-specific affiliations.
+if(!$('show-authors').checked&&$('show-institutions').checked){
+for(const p of pubs)for(const iid of institutionsOf(p.id,edges))if(ids.has(iid)&&ids.has(p.id))selectedEdges.push({source:p.id,target:iid,type:'AUTHOR_AFFILIATION',derived:true});}
+// Hide nodes without visible links in the default network view. Full bibliography
+// is still available with "All nodes"; missing evidence ≠ no relationship.
+if(state.view==='network'&&$('network-visibility').value==='connected'){
+  const linked=new Set(selectedEdges.flatMap(e=>[e.source,e.target]));
+  nodes=nodes.filter(n=>linked.has(n.id));
+}
+return {nodes,edges:selectedEdges,pubs,ymin,ymax};}
+function focusTreeGraph(g){
+ const graphMap=new Map(g.nodes.map(n=>[n.id,n])), root=$('tree-root').value;
+ if(!root||!graphMap.has(root))return {nodes:[],edges:[],pubs:g.pubs,ymin:g.ymin,ymax:g.ymax};
+ const seen=new Set([root]), frontier=[root];
+ while(frontier.length){const id=frontier.shift(),node=graphMap.get(id);if(!node)continue;
+  for(const e of g.edges){let target=null;
+   if(node.type==='Publication'&&e.source===id&&['INTRODUCES','DOCUMENTS','INTRODUCES_DATASET','DISCUSSES'].includes(e.type))target=e.target;
+   if(node.type==='Algorithm'&&e.source===id&&['TRAINED_ON','FINETUNED_ON','EVALUATED_ON','RETRIEVES_FROM','PRODUCES_DATASET','USES_DATASET','USES_TECHNIQUE','USES_REPRESENTATION','USES_MODEL'].includes(e.type))target=e.target;
+   if(node.type==='Dataset'&&e.source===id&&e.type==='DERIVED_FROM')target=e.target;
+   if(node.type==='Dataset'&&id===root&&e.target===id&&['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET'].includes(e.type))target=e.source;
+   if(node.type==='Algorithm'&&graphMap.get(root)?.type==='Dataset'&&e.target===id&&['INTRODUCES','DOCUMENTS'].includes(e.type))target=e.source;
+   if(target&&graphMap.has(target)&&!seen.has(target)&&seen.size<48){seen.add(target);frontier.push(target);}
+  }
+ }
+ return {...g,nodes:g.nodes.filter(n=>seen.has(n.id)),edges:g.edges.filter(e=>seen.has(e.source)&&seen.has(e.target)),pubs:g.pubs};
+}
+function treePositions(nodes,edges){
+ const map=new Map(nodes.map(n=>[n.id,n])),root=$('tree-root').value,pos={},depth=new Map([[root,0]]),queue=[root],children=new Map();
+ for(const e of edges){(children.get(e.source)||children.set(e.source,[]).get(e.source)).push(e.target);
+  if(map.get(root)?.type==='Dataset'&&['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET'].includes(e.type)&&(e.target===root||(depth.has(e.target))))(children.get(e.target)||children.set(e.target,[]).get(e.target)).push(e.source);
+  if(map.get(root)?.type==='Dataset'&&['INTRODUCES','DOCUMENTS'].includes(e.type)&&map.get(e.source)?.type==='Publication')(children.get(e.target)||children.set(e.target,[]).get(e.target)).push(e.source);
+ }
+ while(queue.length){const id=queue.shift();for(const child of children.get(id)||[]){if(!map.has(child)||depth.has(child))continue;depth.set(child,depth.get(id)+1);queue.push(child);}}
+ for(const n of nodes)if(!depth.has(n.id))depth.set(n.id,2);
+ const layers=new Map();for(const [id,d] of depth){if(!layers.has(d))layers.set(d,[]);layers.get(d).push(map.get(id));}
+ const levels=[...layers.keys()].sort((a,b)=>a-b);
+ for(const d of levels){const layer=layers.get(d).sort((a,b)=>types.indexOf(a.type)-types.indexOf(b.type)||label(a).localeCompare(label(b)));
+  for(let i=0;i<layer.length;i++){const width=layer.length===1?0:1080,space=layer.length<=1?0:width/(layer.length-1);
+   pos[layer[i].id]={x:620-width/2+i*space,y:120+d*Math.min(190,450/Math.max(2,levels.length-1))};
+  }
+ }
+ return pos;
+}
+// Dataset-family forest: show every documented dataset lineage at once.
+// This is an analytical layout, not a statement that an algorithm descends from a dataset.
+function datasetForestGraph(g){
+ const map=new Map(g.nodes.map(n=>[n.id,n]));
+ const datasets=g.nodes.filter(n=>n.type==='Dataset');
+ if(!datasets.length)return {...g,nodes:[],edges:[]};
+ const focused=$('dataset').value;
+ const start=datasets.filter(n=>!focused||label(n)===focused).map(n=>n.id);
+ const outgoing=new Map(),incoming=new Map();
+ for(const e of g.edges){
+  if(!outgoing.has(e.source))outgoing.set(e.source,[]);
+  if(!incoming.has(e.target))incoming.set(e.target,[]);
+  outgoing.get(e.source).push(e);incoming.get(e.target).push(e);
+ }
+ const seen=new Set(start),queue=start.slice();
+ function add(id){if(map.has(id)&&!seen.has(id)){seen.add(id);queue.push(id);}}
+ while(queue.length){const id=queue.shift(),n=map.get(id);if(!n)continue;
+  const ins=incoming.get(id)||[],outs=outgoing.get(id)||[];
+  if(n.type==='Dataset'){
+   for(const e of ins){const from=map.get(e.source);
+    if(e.type==='DERIVED_FROM'&&from?.type==='Dataset')add(e.source);
+    if(['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET','USES_DATASET'].includes(e.type)&&from?.type==='Algorithm')add(e.source);
+    if(['INTRODUCES_DATASET','DISCUSSES'].includes(e.type)&&from?.type==='Publication')add(e.source);
+   }
+   for(const e of outs)if(e.type==='DERIVED_FROM'&&map.get(e.target)?.type==='Dataset')add(e.target);
+  }else if(n.type==='Algorithm'){
+   for(const e of ins)if(['INTRODUCES','DOCUMENTS'].includes(e.type)&&map.get(e.source)?.type==='Publication')add(e.source);
+   for(const e of outs)if(['USES_TECHNIQUE','USES_REPRESENTATION'].includes(e.type))add(e.target);
+  }else if(n.type==='Publication'){
+   for(const e of ins)if(e.type==='AUTHORED'&&map.get(e.source)?.type==='Person')add(e.source);
+   for(const e of outs)if(e.type==='AUTHOR_AFFILIATION'&&map.get(e.target)?.type==='Institution')add(e.target);
+  }else if(n.type==='Person'){
+   for(const e of outs)if(e.type==='AFFILIATED_WITH'&&map.get(e.target)?.type==='Institution')add(e.target);
+  }else if(n.type==='Institution'){
+   for(const e of outs)if(e.type==='LOCATED_IN'&&map.get(e.target)?.type==='Country')add(e.target);
+  }
+ }
+ // Restrict to genuinely documented edges; never invent links for visual neatness.
+ const allowed=new Set(['DERIVED_FROM','TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET','USES_DATASET','INTRODUCES_DATASET','DISCUSSES','INTRODUCES','DOCUMENTS','USES_TECHNIQUE','USES_REPRESENTATION','AUTHORED','AFFILIATED_WITH','AUTHOR_AFFILIATION','LOCATED_IN']);
+ return {...g,nodes:g.nodes.filter(n=>seen.has(n.id)),edges:g.edges.filter(e=>allowed.has(e.type)&&seen.has(e.source)&&seen.has(e.target))};
+}
+function datasetForestPositions(nodes,edges){
+ const nodeMap=new Map(nodes.map(n=>[n.id,n]));
+ const inEdges=new Map(),outEdges=new Map();
+ for(const e of edges){if(!inEdges.has(e.target))inEdges.set(e.target,[]);inEdges.get(e.target).push(e);
+  if(!outEdges.has(e.source))outEdges.set(e.source,[]);outEdges.get(e.source).push(e);}
+ const ds=nodes.filter(n=>n.type==='Dataset');
+ const parent=new Map();
+ const choose=(candidates,child)=>{for(const id of candidates){if(!id||id===child||!nodeMap.has(id))continue;
+  // A node must not become its own ancestor.
+  let p=id,cycle=false;const visited=new Set();
+  while(parent.has(p)&&!visited.has(p)){if(p===child){cycle=true;break;}visited.add(p);p=parent.get(p);}
+  if(p===child)cycle=true;
+  if(!cycle){parent.set(child,id);return true;}}
+  return false;};
+ // Dataset derivations are the only dataset-to-dataset parentage.
+ for(const n of ds)choose((outEdges.get(n.id)||[]).filter(e=>e.type==='DERIVED_FROM').map(e=>e.target),n.id);
+ // A model can use multiple datasets. Position it under one, but preserve ALL links.
+ for(const n of nodes.filter(n=>n.type==='Algorithm')){
+  const refs=(outEdges.get(n.id)||[]).filter(e=>['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET','USES_DATASET'].includes(e.type)&&nodeMap.get(e.target)?.type==='Dataset');
+  refs.sort((a,b)=>['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET','USES_DATASET'].indexOf(a.type)-['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET','USES_DATASET'].indexOf(b.type)||label(nodeMap.get(a.target)).localeCompare(label(nodeMap.get(b.target))));
+  choose(refs.map(e=>e.target),n.id);
+ }
+ // Papers introducing a dataset attach to the dataset; model papers attach to their model.
+ for(const n of nodes.filter(n=>n.type==='Publication')){
+  const outs=outEdges.get(n.id)||[];
+  const inputs=[...outs.filter(e=>['INTRODUCES','DOCUMENTS'].includes(e.type)&&nodeMap.get(e.target)?.type==='Algorithm'),
+   ...outs.filter(e=>e.type==='INTRODUCES_DATASET'&&nodeMap.get(e.target)?.type==='Dataset'),
+   ...outs.filter(e=>e.type==='DISCUSSES'&&nodeMap.get(e.target)?.type==='Dataset')];
+  inputs.sort((a,b)=>['INTRODUCES','DOCUMENTS','INTRODUCES_DATASET','DISCUSSES'].indexOf(a.type)-['INTRODUCES','DOCUMENTS','INTRODUCES_DATASET','DISCUSSES'].indexOf(b.type));
+  choose(inputs.map(e=>e.target),n.id);
+ }
+ for(const n of nodes.filter(n=>n.type==='Technique'||n.type==='Representation'))choose((inEdges.get(n.id)||[]).filter(e=>['USES_TECHNIQUE','USES_REPRESENTATION'].includes(e.type)).map(e=>e.source),n.id);
+ for(const n of nodes.filter(n=>n.type==='Person'))choose((outEdges.get(n.id)||[]).filter(e=>e.type==='AUTHORED').map(e=>e.target),n.id);
+ for(const n of nodes.filter(n=>n.type==='Institution'))choose((inEdges.get(n.id)||[]).filter(e=>['AFFILIATED_WITH','AUTHOR_AFFILIATION'].includes(e.type)).map(e=>e.source),n.id);
+ for(const n of nodes.filter(n=>n.type==='Country'))choose((inEdges.get(n.id)||[]).filter(e=>e.type==='LOCATED_IN').map(e=>e.source),n.id);
+ const children=new Map(nodes.map(n=>[n.id,[]]));
+ for(const [child,p] of parent)if(children.has(p))children.get(p).push(child);
+ const roots=ds.filter(n=>!parent.has(n.id)).sort((a,b)=>label(a).localeCompare(label(b))).map(n=>n.id);
+ // No artificial parent for unclassified research. Those papers belong in All Publications.
+ const positions={},subtreeSizes=new Map();
+ const count=id=>{if(subtreeSizes.has(id))return subtreeSizes.get(id);
+  const ch=children.get(id)||[];const size=ch.length?ch.reduce((sum,c)=>sum+count(c),0):1;
+  subtreeSizes.set(id,size);return size;};
+ for(const id of roots)count(id);
+ const total=roots.reduce((s,id)=>s+Math.max(1,Math.sqrt(count(id))),0)||1;
+ const pad=42,gap=14,available=1240-2*pad-gap*Math.max(0,roots.length-1);let left=pad;
+ const depths=new Map();
+ const collectDepth=(id,d)=>{depths.set(id,d);for(const c of children.get(id)||[])collectDepth(c,d+1);};
+ roots.forEach(id=>collectDepth(id,0));
+ const maxDepth=Math.max(2,...depths.values());
+ const yFor=depth=>68+depth*(570/Math.max(3,maxDepth));
+ function place(id,l,r){
+  const ch=(children.get(id)||[]).slice().sort((a,b)=>{
+   const order={Dataset:0,Algorithm:1,Publication:2,Technique:3,Representation:4,Person:5,Institution:6,Country:7};
+   return (order[nodeMap.get(a).type]??8)-(order[nodeMap.get(b).type]??8)||label(nodeMap.get(a)).localeCompare(label(nodeMap.get(b)));
+  });
+  if(!ch.length){positions[id]={x:(l+r)/2,y:yFor(depths.get(id)||0)};return;}
+  const sum=ch.reduce((s,c)=>s+count(c),0);let x=l;
+  for(const c of ch){const width=(r-l)*count(c)/sum;place(c,x,x+width);x+=width;}
+  const childXs=ch.map(c=>positions[c].x);
+  positions[id]={x:(Math.min(...childXs)+Math.max(...childXs))/2,y:yFor(depths.get(id)||0)};
+ }
+ for(const id of roots){const width=available*Math.max(1,Math.sqrt(count(id)))/total;place(id,left,left+width);left+=width+gap;}
+ // Safety fallback for explicitly displayed nodes without a documented dataset path.
+ for(const n of nodes)if(!positions[n.id])positions[n.id]={x:620,y:680};
+ return positions;
+}
+function positionGraph(nodes,edges){if($('mode').value==='forest')return datasetForestPositions(nodes,edges);if($('mode').value==='tree')return treePositions(nodes,edges);const sort=(a,b)=>types.indexOf(a.type)-types.indexOf(b.type)||a.id.localeCompare(b.id);const sorted=nodes.slice().sort(sort),group={};for(const n of sorted)(group[n.type]??=[]).push(n);
+const groups=Object.keys(group).sort((a,b)=>types.indexOf(a)-types.indexOf(b)),pos={},ys=sorted.map(n=>yearNumber(n.year)).filter(y=>y!==null);const min=ys.length?Math.min(...ys):2000,max=ys.length?Math.max(...ys):2026;const layout=$('mode').value;
+for(const n of sorted){const collection=group[n.type],i=collection.indexOf(n),t=groups.indexOf(n.type),h=hash(n.id);let x=0,y=0;
+if(layout==='chronological'){const year=yearNumber(n.year)??min+((h%100)/100)*(max-min||1);x=100+1040*(year-min)/(max-min||1);y=75+525*(t/Math.max(1,groups.length-1))+((h%11)-5)*14;}
+else if(layout==='radial'){const radius=n.type==='Dataset'?75:n.type==='Algorithm'?200:n.type==='Publication'?335:430;const angle=(i+1)*2*Math.PI/(collection.length+1)+t*.33;x=620+radius*Math.cos(angle);y=360+radius*.7*Math.sin(angle);}
+else{const domain=layout==='hierarchical'?["Publication","Algorithm","Dataset","Technique","Representation","Person","Institution","Country"]:groups;const k=domain.indexOf(n.type);x=80+1060*(k/Math.max(1,domain.length-1))+((h%11)-5)*4;y=80+560*(i+1)/(collection.length+1);}
+pos[n.id]={x:limit(x,35,1200),y:limit(y,45,681)};}
+if(layout==='cluster'&&nodes.length<=230){const ids=sorted.map(n=>n.id),center=Object.fromEntries(groups.map((g,i)=>[g,100+1040*i/Math.max(1,groups.length-1)]));for(let pass=0;pass<65;pass++){
+const v=Object.fromEntries(ids.map(id=>[id,{x:0,y:0}]));for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){let a=pos[ids[i]],b=pos[ids[j]],dx=a.x-b.x,dy=a.y-b.y;const d2=Math.max(350,dx*dx+dy*dy),f=1800/d2,d=Math.sqrt(d2);dx=dx/d*f;dy=dy/d*f;v[ids[i]].x+=dx;v[ids[i]].y+=dy;v[ids[j]].x-=dx;v[ids[j]].y-=dy;}
+for(const e of edges){const a=pos[e.source],b=pos[e.target];if(!a||!b)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=.007*(d-115)/d;v[e.source].x+=dx*f;v[e.source].y+=dy*f;v[e.target].x-=dx*f;v[e.target].y-=dy*f;}
+for(const n of sorted){const p=pos[n.id],f=v[n.id];p.x=limit(p.x+limit(f.x+(center[n.type]-p.x)*.004,-11,11),45,1187);p.y=limit(p.y+limit(f.y+(360-p.y)*.002,-11,11),55,678);}}}
+return pos;}
+function render(){if(!state.data)return;stopPhysics();let g=filteredGraph();if(state.view==='network'&&$('mode').value==='tree')g=focusTreeGraph(g);if(state.view==='network'&&$('mode').value==='forest')g=datasetForestGraph(g);state.nodes=g.nodes;state.edges=g.edges;state.pubs=g.pubs;$('result-count').textContent=`${g.pubs.length} publications · ${g.nodes.length} nodes · ${g.edges.length} visible links`;refreshQuickToggles();
+$('tree-root-wrap').hidden=$('mode').value!=='tree';const svg=$('graphic');const scroller=$('visualization');scroller.classList.toggle('genealogy-scroll',state.view==='genealogy');if(state.view!=='genealogy'){svg.setAttribute('viewBox','0 0 1240 720');svg.removeAttribute('height');svg.style.removeProperty('height');}svg.replaceChildren();const base=$svg('rect',{x:0,y:0,width:1240,height:720,fill:css('--stage')});svg.append(base);
+if(state.view==='network'){$('timeline-events').hidden=true;$('zoom-controls').hidden=false;$('viz-hint').textContent='Click to inspect · Drag a node to move its neighbors · Drag background to pan · Scroll to zoom';drawNetwork(svg,g);}
+else if(state.view==='timeline'){$('timeline-events').hidden=false;$('zoom-controls').hidden=true;$('viz-hint').textContent='Click a year/category marker to open readable event list below';drawTimeline(svg,g);}
+else{$('timeline-events').hidden=false;$('zoom-controls').hidden=true;$('viz-hint').textContent='One scrollable genealogy · Lines represent documented dataset provenance, not inferred model descent';drawGenealogy(svg,g);}
+if(state.selected){const n=state.nodes.find(x=>x.id===state.selected);if(n)inspect(n);else{state.selected=null;$('details').innerHTML='<p class="muted">Selection is outside the current filters.</p>';}}}
+// Elastic, bounded force simulation. Unlike the initial static layout, this runs briefly
+// while nodes are moved and then settles. No external library or network access is used.
+function stopPhysics(){if(state.simFrame)cancelAnimationFrame(state.simFrame);state.simFrame=0;}
+function physicsAllowed(){return state.view==='network' && $('spring-physics').checked &&
+ ['cluster','radial'].includes($('mode').value) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function wakePhysics(){if(!physicsAllowed()||state.simFrame||state.nodes.length>550)return;state.simStep=0;state.simFrame=requestAnimationFrame(physicsTick);}
+function updateGraphPositions(){const svg=$('graphic');for(const el of svg.querySelectorAll('.node')){const p=state.positions[el.dataset.id];if(p)el.setAttribute('transform',`translate(${p.x.toFixed(2)},${p.y.toFixed(2)})`);}
+ for(const el of svg.querySelectorAll('[data-source][data-target]')){const a=state.positions[el.dataset.source],b=state.positions[el.dataset.target];if(!a||!b)continue;
+ if(el.tagName.toLowerCase()==='line'){el.setAttribute('x1',a.x);el.setAttribute('y1',a.y);el.setAttribute('x2',b.x);el.setAttribute('y2',b.y);}
+ else if(el.tagName.toLowerCase()==='text'){el.setAttribute('x',(a.x+b.x)/2);el.setAttribute('y',(a.y+b.y)/2-4);}}}
+function physicsTick(){state.simFrame=0;if(!physicsAllowed())return;
+ const nodes=state.nodes,pos=state.positions,vel=state.simVel;const forces={},cell=100,grid=new Map();
+ for(const n of nodes){forces[n.id]={x:0,y:0};vel[n.id]??={x:0,y:0};const p=pos[n.id];if(!p)continue;const key=`${Math.floor(p.x/cell)},${Math.floor(p.y/cell)}`;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(n.id);}
+ // Adjacent connected nodes pull on each other, so dragging one causes a soft local response.
+ for(const e of state.edges){const a=pos[e.source],b=pos[e.target];if(!a||!b)continue;const dx=b.x-a.x,dy=b.y-a.y,dist=Math.max(1,Math.hypot(dx,dy));
+ const rest=(e.type==='AUTHORED'||e.type==='AFFILIATED_WITH')?58:90;const force=Math.max(-1.6,Math.min(1.6,(dist-rest)*.0026));const fx=dx/dist*force,fy=dy/dist*force;
+ if(e.source!==state.activeDrag){forces[e.source].x+=fx;forces[e.source].y+=fy;}
+ if(e.target!==state.activeDrag){forces[e.target].x-=fx;forces[e.target].y-=fy;}}
+ // Nearby repulsion (spatial grid) prevents overcrowding without an O(N²) whole-graph pass.
+ for(const n of nodes){const a=pos[n.id];if(!a)continue;const gx=Math.floor(a.x/cell),gy=Math.floor(a.y/cell);
+ for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const other of grid.get(`${x},${y}`)||[]){if(other===n.id)continue;const b=pos[other];let dx=a.x-b.x,dy=a.y-b.y;let dist=Math.max(1,Math.hypot(dx,dy));if(dist>68)continue;
+ const rep=(68-dist)*.006;forces[n.id].x+=dx/dist*rep;forces[n.id].y+=dy/dist*rep;}}
+ let energy=0;const friction=.80;
+ for(const n of nodes){const p=pos[n.id],v=vel[n.id];if(!p||n.id===state.activeDrag){v.x=0;v.y=0;continue;}
+ v.x=Math.max(-3,Math.min(3,(v.x+forces[n.id].x)*friction));v.y=Math.max(-3,Math.min(3,(v.y+forces[n.id].y)*friction));
+ p.x=limit(p.x+v.x,25,1215);p.y=limit(p.y+v.y,24,693);energy+=v.x*v.x+v.y*v.y;}
+ updateGraphPositions();state.simStep++;
+ if(state.activeDrag||energy>.10 && state.simStep<260)state.simFrame=requestAnimationFrame(physicsTick);
+}
+function refreshQuickToggles(){for(const [id,control,name] of [['quick-authors','show-authors','Authors'],['quick-institutions','show-institutions','Institutions']]){if(!$(id))continue;
+ const on=$(control).checked;$(id).textContent=`${on?'●':'○'} ${name}`;$(id).setAttribute('aria-pressed',String(on));$(id).classList.toggle('quick-active',on);}
+ $('spring-physics').setAttribute('aria-pressed',String($('spring-physics').checked));}
+function drawNetwork(svg,g){state.positions=positionGraph(g.nodes,g.edges);state.simVel={};state.simStep=0;state.zoom=1;state.panX=0;state.panY=0;const root=$svg('g',{id:'network-root'}),linkLayer=$svg('g'),nodeLayer=$svg('g');root.append(linkLayer,nodeLayer);svg.append(root);const palette=colors();
+const labelsOn=($('show-relationship-labels').checked||$('mode').value==='tree')&&g.nodes.length<=95;
+const defs=$svg('defs'),marker=$svg('marker',{id:'afpg-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});marker.append($svg('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:css('--viz-link')}));defs.append(marker);svg.insertBefore(defs,root);
+for(const e of g.edges){const a=state.positions[e.source],b=state.positions[e.target];if(!a||!b)continue;const line=$svg('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:e.derived?css('--accent'):css('--viz-link'),'stroke-width':e.type==='TRAINED_ON'?2.4:1.2,'stroke-dasharray':e.derived?'5 5':'','marker-end':labelsOn?'url(#afpg-arrow)':'','data-source':e.source,'data-target':e.target,class:'link'});line.append($svg('title',{},e.type.replaceAll('_',' ')+(e.derived?' (derived display edge)':'')));linkLayer.append(line);
+if(labelsOn){const t=$svg('text',{x:(a.x+b.x)/2,y:(a.y+b.y)/2-4,'font-size':8,'font-weight':600,'text-anchor':'middle',fill:css('--viz-ink'),stroke:css('--stage'),'stroke-width':3,'paint-order':'stroke','data-source':e.source,'data-target':e.target},e.type.replaceAll('_',' ').toLowerCase());linkLayer.append(t);} }
+for(const n of g.nodes){const pos=state.positions[n.id],radius=n.type==='Dataset'?12:n.type==='Algorithm'?10:n.type==='Publication'?7:5.7;const el=$svg('g',{class:'node',role:'button',tabindex:0,'data-id':n.id,'aria-label':`${n.type}: ${label(n)}`,transform:`translate(${pos.x},${pos.y})`});el.append($svg('circle',{r:radius,fill:palette[n.type]||'#999',stroke:css('--stage'),'stroke-width':1.7}));
+if($('show-labels').checked&&($('mode').value==='tree'||n.type==='Dataset'||n.type==='Algorithm'||(n.type==='Publication'&&$('mode').value!=='forest'&&g.nodes.length<75)||n.id===state.selected)){
+ const rightTree=['tree','forest'].includes($('mode').value)&&pos.x>990;
+ el.append($svg('text',{x:rightTree?-(radius+6):radius+5,y:3,'text-anchor':rightTree?'end':'start','font-size':n.type==='Dataset'?12:11,'font-weight':n.type==='Dataset'?700:500,fill:css('--viz-ink')},short(label(n),n.type==='Publication'?36:25)));
+}
+el.append($svg('title',{},`${n.type} · ${label(n)}`));const select=ev=>{ev.stopPropagation();state.selected=n.id;inspect(n);highlight(n.id);};el.addEventListener('click',select);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();select(ev);}});
+el.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(ev.button!==0)return;state.dragging={id:n.id,x:ev.clientX,y:ev.clientY};state.activeDrag=n.id;el.setPointerCapture(ev.pointerId);wakePhysics();});
+el.addEventListener('pointermove',ev=>{if(!state.dragging||state.dragging.id!==n.id)return;const rect=svg.getBoundingClientRect(),sx=1240/rect.width/state.zoom,sy=720/rect.height/state.zoom,p=state.positions[n.id];p.x+=(ev.clientX-state.dragging.x)*sx;p.y+=(ev.clientY-state.dragging.y)*sy;state.dragging.x=ev.clientX;state.dragging.y=ev.clientY;el.setAttribute('transform',`translate(${p.x},${p.y})`);for(const l of linkLayer.children){if(l.tagName==='line'){if(l.dataset.source===n.id){l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);}if(l.dataset.target===n.id){l.setAttribute('x2',p.x);l.setAttribute('y2',p.y);}}else if(l.tagName==='text'&&(l.dataset.source===n.id||l.dataset.target===n.id)){const a=state.positions[l.dataset.source],b=state.positions[l.dataset.target];l.setAttribute('x',(a.x+b.x)/2);l.setAttribute('y',(a.y+b.y)/2-4);}}});
+el.addEventListener('pointerup',()=>{state.dragging=null;state.activeDrag=null;wakePhysics();});el.addEventListener('lostpointercapture',()=>{state.dragging=null;state.activeDrag=null;});nodeLayer.append(el);}
+svg.onpointerdown=ev=>{if(ev.target.closest('.node'))return;state.panning={x:ev.clientX,y:ev.clientY};svg.setPointerCapture(ev.pointerId);};
+svg.onpointermove=ev=>{if(!state.panning)return;const rect=svg.getBoundingClientRect();state.panX+=(ev.clientX-state.panning.x)*1240/rect.width;state.panY+=(ev.clientY-state.panning.y)*720/rect.height;state.panning.x=ev.clientX;state.panning.y=ev.clientY;updateNetworkZoom();};
+svg.onpointerup=()=>{state.panning=null;};svg.onlostpointercapture=()=>{state.panning=null;};
+svg.onwheel=ev=>{ev.preventDefault();const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+ const ctm=svg.getScreenCTM();if(!ctm)return;const point=pt.matrixTransform(ctm.inverse());
+ zoomAt(ev.deltaY<0?1.10:.90,point.x,point.y);
+};svg.onclick=ev=>{if(!ev.target.closest('.node')){state.selected=null;highlight(null);}};
+if(!g.nodes.length)svg.append($svg('text',{x:620,y:360,'text-anchor':'middle',fill:css('--muted'),'font-size':18},'No connected records match the selected filters.'));else if(physicsAllowed())wakePhysics();
+}
+// Keep the world point under the cursor fixed: c = pan + world*zoom.
+function zoomAt(factor,cx=620,cy=360){const old=state.zoom,next=limit(old*factor,.35,4);if(next===old)return;
+ state.panX=cx-(cx-state.panX)*next/old;
+ state.panY=cy-(cy-state.panY)*next/old;
+ state.zoom=next;updateNetworkZoom();
+}
+function updateNetworkZoom(){const root=$('network-root');if(root)root.setAttribute('transform',`translate(${state.panX},${state.panY}) scale(${state.zoom})`);}
+function highlight(id){const adj=new Set(id?[id]:[]);for(const e of state.edges)if(id&&(e.source===id||e.target===id)){adj.add(e.source);adj.add(e.target);}for(const el of $('graphic').querySelectorAll('.node'))el.classList.toggle('dimmed',!!id&&!adj.has(el.dataset.id));for(const el of $('graphic').querySelectorAll('.link')){const yes=!!id&&(el.dataset.source===id||el.dataset.target===id);el.classList.toggle('dimmed',!!id&&!yes);el.classList.toggle('highlight',yes);}}
+function createEvents(g){const map=new Map(state.data.nodes.map(n=>[n.id,n])),pubIds=new Set(g.pubs.map(p=>p.id)),ev=[];
+const add=(id,year,lane,kind,desc)=>{const y=yearNumber(year);if(y===null)return;const n=map.get(id);if(!n)return;if(n.type==='Dataset'&&!state.visibleDatasets.has(n.id))return;if(!selectedTypes().has(n.type))return;ev.push({id,year:y,lane,kind,label:desc||label(n),original:n});};
+for(const p of g.pubs)add(p.id,p.year,3,'Publication',label(p));
+const algYear=new Map();for(const e of state.data.edges)if(['INTRODUCES','DOCUMENTS'].includes(e.type)&&pubIds.has(e.source)&&map.get(e.target)?.type==='Algorithm'){const paper=map.get(e.source);algYear.set(e.target,paper.year);add(e.target,paper.year,1,e.type==='DOCUMENTS'?'Historical system documented':'Model introduced',label(map.get(e.target)));}
+const introduced=new Set();
+for(const e of state.data.edges)if(e.type==='INTRODUCES_DATASET'&&pubIds.has(e.source)&&map.get(e.target)?.type==='Dataset'){
+ introduced.add(e.target);add(e.target,map.get(e.source).year,0,'Dataset introduced',label(map.get(e.target)));
+}
+if($('catalogue-datasets').checked)for(const n of state.data.nodes)if(n.type==='Dataset'&&n.curation_status==='source_checked'&&!introduced.has(n.id))
+ add(n.id,n.first_release_year,0,'Documented dataset release',label(n));
+for(const e of state.data.edges)if(algYear.has(e.source)&&['USES_TECHNIQUE','TRAINED_ON','EVALUATED_ON','DERIVED_FROM'].includes(e.type)){
+if(e.type==='USES_TECHNIQUE'&&map.get(e.target)?.type==='Technique')add(e.target,algYear.get(e.source),1,'Technique used',`${label(map.get(e.target))} · ${label(map.get(e.source))}`);
+if(['TRAINED_ON','EVALUATED_ON','PRODUCES_DATASET'].includes(e.type)&&map.get(e.target)?.type==='Dataset')add(e.target,algYear.get(e.source),0,e.type==='TRAINED_ON'?'Used for training':e.type==='PRODUCES_DATASET'?'Dataset produced':'Used for evaluation',`${label(map.get(e.target))} · ${label(map.get(e.source))}`);}
+if($('show-institutions').checked)for(const p of g.pubs)for(const id of institutionsOf(p.id,state.data.edges))if(map.has(id))add(id,p.year,2,'Affiliated institution',label(map.get(id)));
+const seen=new Set();return ev.filter(e=>{const key=`${e.id}|${e.year}|${e.lane}|${e.kind}|${e.label}`;if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.year-b.year||a.lane-b.lane||a.label.localeCompare(b.label));}
+function drawTimeline(svg,g){svg.onpointerdown=svg.onpointermove=svg.onpointerup=svg.onwheel=svg.onclick=null;const events=createEvents(g);const years=unique(events.map(e=>e.year)).map(Number).sort((a,b)=>a-b),setting=$('timeline-scale').value;let group=setting==='five'?5:setting==='decade'?10:1;
+if(setting==='auto'){const n=years.length;group=n>22?10:n>14?5:1;}
+const bucket=y=>Math.floor(y/group)*group;const buckets=unique(events.map(e=>bucket(e.year))).map(Number).sort((a,b)=>a-b),labels=buckets.map(y=>group===1?String(y):`${y}–${y+group-1}`);const w=1010,px=i=>buckets.length<=1?650:185+w*i/(buckets.length-1);
+const names=['DATASETS','MODELS / METHODS','INSTITUTIONS','PUBLICATIONS'],laneYs=[160,300,440,580];
+svg.append($svg('text',{x:26,y:42,'font-size':16,'font-weight':700,fill:css('--viz-ink')},'Research chronology'));
+svg.append($svg('text',{x:26,y:62,'font-size':11,fill:css('--muted')},`Events grouped by ${group===1?'publication year':group+'-year period'} · columns evenly spaced, not proportional to elapsed time`));
+for(let lane=0;lane<4;lane++){const y=laneYs[lane],band=$svg('rect',{x:10,y:y-67,width:1218,height:124,fill:lane%2?css('--lane1'):css('--lane2'),rx:3});svg.append(band);svg.append($svg('text',{x:22,y:y-40,'font-size':11,'font-weight':750,fill:css('--viz-ink')},names[lane]));const count=events.filter(e=>e.lane===lane).length;svg.append($svg('text',{x:22,y:y-22,'font-size':10,fill:css('--muted')},`${count} events`));svg.append($svg('line',{x1:160,y1:y+24,x2:1195,y2:y+24,stroke:css('--viz-grid'),'stroke-width':1}));}
+const small=buckets.length>13;
+for(let i=0;i<buckets.length;i++){const x=px(i),text=labels[i],font=small?9:11;const baseline=85;svg.append($svg('line',{x1:x,y1:82,x2:x,y2:645,stroke:css('--viz-grid'),'stroke-width':1,'stroke-dasharray':'3 5'}));svg.append($svg('text',{x,y:baseline,'text-anchor':'middle','font-size':font,fill:css('--muted')},text));}
+const palette=colors();const grouped=new Map();for(const e of events){const key=e.lane+'|'+bucket(e.year);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(e);}
+for(const [key,items] of grouped){const [laneStr,yearStr]=key.split('|'),lane=Number(laneStr),year=Number(yearStr),index=buckets.indexOf(year),x=px(index),y=laneYs[lane],r=limit(12+Math.sqrt(items.length)*4,16,30),isCurrent=state.cohort?.key===key;
+const gnode=$svg('g',{class:'timeline-bubble',tabindex:0,role:'button','data-key':key,'aria-label':`${labels[index]} ${names[lane]}: ${items.length} event(s)`});gnode.append($svg('circle',{cx:x,cy:y,r,fill:palette[items[0]?.original?.type]||css('--accent'),stroke:isCurrent?css('--accent'):css('--stage'),'stroke-width':isCurrent?4:2}));gnode.append($svg('text',{x,y:y+4,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#18221e'},items.length));gnode.append($svg('title',{},`${names[lane]} · ${labels[index]} · ${items.length} entries. Click to list.`));
+const choose=()=>{state.cohort={key,items,title:`${names[lane]} · ${labels[index]}`};listEvents();drawTimelineSelection();};gnode.addEventListener('click',choose);gnode.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose();}});svg.append(gnode);}
+state.eventGroups=[...grouped].map(([key,items])=>({key,items}));if(state.cohort&&!grouped.has(state.cohort.key))state.cohort=null;listEvents();
+if(!events.length)svg.append($svg('text',{x:620,y:360,'text-anchor':'middle','font-size':17,fill:css('--muted')},'No dated events in this selection.'));
+$('view-subtitle').textContent='CHRONOLOGICAL EVENT GROUPS';
+}
+function drawTimelineSelection(){const nodes=$('graphic').querySelectorAll('.timeline-bubble');for(const g of nodes){const circle=g.querySelector('circle');if(circle){circle.setAttribute('stroke',g.dataset.key===state.cohort.key?css('--accent'):css('--stage'));circle.setAttribute('stroke-width',g.dataset.key===state.cohort.key?'4':'2');}}}
+function listEvents(){const list=$('event-list');list.replaceChildren();let events,title;
+if(state.cohort){events=state.cohort.items;title=state.cohort.title;}else{events=createEvents({pubs:state.pubs}).sort((a,b)=>b.year-a.year).slice(0,18);title='Recent events · select a year/category above';}
+$('event-summary').textContent=title;const right=$('event-summary').nextElementSibling;right.textContent=`${events.length} event${events.length===1?'':'s'} shown · click a record for DOI / OpenAlex link`;
+for(const e of events.sort((a,b)=>a.year-b.year||a.label.localeCompare(b.label))){const btn=document.createElement('button');btn.type='button';btn.className='event-row';btn.setAttribute('role','listitem');const meta=document.createElement('span');meta.className='event-meta';meta.textContent=`${e.year} · ${e.kind}`;const title=document.createElement('span');title.className='event-name';title.textContent=e.label;btn.append(meta,title);btn.addEventListener('click',()=>{state.selected=e.id;inspect(e.original,e);});list.append(btn);}
+if(!events.length)list.textContent='No events in this range.';
+}
+/** Dataset-centred genealogical chronology: evidence-labelled dataset use, not inferred software forks.
+ * Only direct TRAINED_ON, EVALUATED_ON and dataset DERIVED_FROM links are drawn. */
+function drawGenealogy(svg,g){
+ svg.onpointerdown=svg.onpointermove=svg.onpointerup=svg.onwheel=svg.onclick=null;
+ const all=new Map(state.data.nodes.map(n=>[n.id,n]));
+ const published=new Map(),publicationIDs=new Set(g.pubs.map(n=>n.id));
+ for(const e of state.data.edges)if(['INTRODUCES','DOCUMENTS'].includes(e.type)&&publicationIDs.has(e.source)&&all.get(e.target)?.type==='Algorithm')published.set(e.target,all.get(e.source));
+ const intro=new Map();for(const e of state.data.edges)if(e.type==='INTRODUCES_DATASET'&&publicationIDs.has(e.source)&&all.get(e.target)?.type==='Dataset')intro.set(e.target,all.get(e.source));
+ const dset=new Map();for(const e of state.data.edges){
+  if(!['TRAINED_ON','FINETUNED_ON','EVALUATED_ON','RETRIEVES_FROM','DERIVED_FROM'].includes(e.type))continue;
+  if(e.type==='DERIVED_FROM'){if(all.get(e.source)?.type!=='Dataset'||all.get(e.target)?.type!=='Dataset')continue;
+    const ds=all.get(e.source);if(!state.visibleDatasets.has(ds.id))continue;
+    const ancestor=all.get(e.target);
+    if(!ancestor||!state.visibleDatasets.has(ancestor.id))continue;
+    const item=dset.get(ds.id)||{dataset:ds,refs:[],origins:[]};
+    if(!item.origins.some(o=>o.id===ancestor.id))item.origins.push(ancestor);
+    dset.set(ds.id,item);
+    if(!dset.has(ancestor.id))dset.set(ancestor.id,{dataset:ancestor,refs:[],origins:[]});
+    continue;}
+  const ds=all.get(e.target),model=all.get(e.source),paper=published.get(e.source);
+  if(!ds||ds.type!=='Dataset'||!model||model.type!=='Algorithm'||!paper||!publicationIDs.has(paper.id))continue;
+  if(!state.visibleDatasets.has(ds.id)||!selectedTypes().has('Dataset')||!selectedTypes().has('Algorithm'))continue;
+  const year=yearNumber(paper.year);if(year===null)continue;
+  const item=dset.get(ds.id)||{dataset:ds,refs:[],origins:[]};
+  if(!item.refs.some(r=>r.model.id===model.id&&r.relation===e.type))item.refs.push({model,paper,year,relation:e.type});
+  dset.set(ds.id,item);
+ }
+ if(selectedTypes().has('Dataset'))for(const [id,paper] of intro){const ds=all.get(id);if(!ds||!state.visibleDatasets.has(id))continue;const item=dset.get(id)||{dataset:ds,refs:[],origins:[]};item.paper=paper;dset.set(id,item);}
+if(selectedTypes().has('Dataset')&&$('catalogue-datasets').checked)for(const ds of state.data.nodes){
+ if(ds.type!=='Dataset'||ds.curation_status!=='source_checked'||!state.visibleDatasets.has(ds.id))continue;
+ if(!dset.has(ds.id))dset.set(ds.id,{dataset:ds,refs:[],origins:[]});
+}
+ const requested=$('dataset').value;
+ // Dataset ancestors are included in focused views when their checkbox remains enabled.
+ let datasets=[...dset.values()].filter(x=>!requested||label(x.dataset)===requested||
+  [...dset.values()].some(y=>label(y.dataset)===requested&&y.origins.some(o=>o.id===x.dataset.id)))
+  .sort((a,b)=>label(a.dataset).localeCompare(label(b.dataset)));
+ const totalDatasetCount=datasets.length, byId=new Map(datasets.map(d=>[d.dataset.id,d]));
+ const connected=new Map(datasets.map(d=>[d.dataset.id,new Set()]));
+ for(const item of datasets)for(const origin of item.origins)if(connected.has(origin.id)){
+  connected.get(item.dataset.id).add(origin.id);connected.get(origin.id).add(item.dataset.id);
+ }
+ const visited=new Set(),families=[];
+ for(const item of datasets){if(visited.has(item.dataset.id))continue;
+  const stack=[item.dataset.id],family=[];visited.add(item.dataset.id);
+  while(stack.length){const id=stack.pop();family.push(byId.get(id));for(const other of connected.get(id)||[]){if(!visited.has(other)){visited.add(other);stack.push(other);}}}
+  // Topological order, not pairwise sort: every documented source precedes its descendants.
+  const lookup=new Map(family.map(d=>[d.dataset.id,d]));
+  const pending=new Map(family.map(d=>[d.dataset.id,d.origins.filter(o=>lookup.has(o.id)).length]));
+  const result=[],used=new Set();
+  while(result.length<family.length){
+   let available=family.filter(d=>!used.has(d.dataset.id)&&pending.get(d.dataset.id)===0)
+     .sort((a,b)=>label(a.dataset).localeCompare(label(b.dataset)));
+   if(!available.length)available=family.filter(d=>!used.has(d.dataset.id)).sort((a,b)=>label(a.dataset).localeCompare(label(b.dataset))).slice(0,1);
+   const chosen=available[0];used.add(chosen.dataset.id);result.push(chosen);
+   for(const descendant of family)if(descendant.origins.some(o=>o.id===chosen.dataset.id))
+     pending.set(descendant.dataset.id,Math.max(0,pending.get(descendant.dataset.id)-1));
+  }
+  families.push(result);
+ }
+ families.sort((a,b)=>b.length-a.length||a[0].dataset.id.localeCompare(b[0].dataset.id));
+ // One uninterrupted vertically scrollable genealogy. Preserve every dataset family;
+ // no artificial pagination that breaks dataset-to-dataset lineage edges.
+ datasets=families.flat();
+ const rowPitch=148, first=181;
+ const chartHeight=Math.max(720, first+Math.max(0,datasets.length-1)*rowPitch+117);
+ svg.setAttribute('viewBox',`0 0 1240 ${chartHeight}`);
+ svg.setAttribute('height',String(chartHeight));
+ if(svg.firstElementChild?.tagName.toLowerCase()==='rect')svg.firstElementChild.setAttribute('height',String(chartHeight));
+ svg.style.height='auto';
+ const genealogyEvents=[];
+ for(const ds of datasets){const a=ds.paper?.year;const start=yearNumber(a)??yearNumber(ds.dataset.first_release_year)??Math.min(...ds.refs.map(r=>r.year));ds.introYear=Number.isFinite(start)?start:null;
+  if(ds.introYear!==null)genealogyEvents.push({id:ds.dataset.id,year:ds.introYear,
+ kind:(ds.paper?'Dataset introduced · ':'Documented dataset release · ')+label(ds.dataset),
+ label:ds.paper?label(ds.paper):label(ds.dataset),original:ds.paper||ds.dataset});
+  for(const r of ds.refs)genealogyEvents.push({id:r.model.id,year:r.year,kind:`${label(ds.dataset)} · ${r.relation.replaceAll('_',' ').toLowerCase()}`,label:`${label(r.model)} — ${label(r.paper)}`,original:r.model,paper:r.paper});
+ }
+ const years=genealogyEvents.map(e=>e.year).filter(Number.isFinite).concat(datasets.map(d=>d.introYear).filter(Number.isFinite));
+ let min=years.length?Math.min(...years):2018,max=years.length?Math.max(...years):2026;
+ if(min===max){min-=1;max+=1;}else{min-=1;max+=1;}
+ const xyear=y=>190+980*(y-min)/(max-min);
+ const bg=css('--stage'),ink=css('--viz-ink'),muted=css('--muted'),grid=css('--viz-grid'),palette=colors();
+ svg.append($svg('text',{x:32,y:44,'font-size':19,'font-weight':750,fill:ink},'Dataset genealogies'));
+ svg.append($svg('text',{x:32,y:66,'font-size':11,fill:muted},`All ${totalDatasetCount} datasets · continuous scroll · source-documented model / dataset relationships`));
+ const stamps=Math.max(1,Math.ceil((max-min)/8));
+ for(let year=min;year<=max;year+=stamps){const x=xyear(year);svg.append($svg('line',{x1:x,y1:100,x2:x,y2:chartHeight-66,stroke:grid,'stroke-dasharray':'3 6'}));svg.append($svg('text',{x,y:93,'text-anchor':'middle','font-size':11,fill:muted},String(year)));}
+ svg.append($svg('line',{x1:190,y1:chartHeight-66,x2:1170,y2:chartHeight-66,stroke:grid,'stroke-width':1.5}));
+ const each=rowPitch;
+ const lanePositions=new Map();
+ for(let ix=0;ix<datasets.length;ix++){
+  const item=datasets[ix],ds=item.dataset,anchor=item.introYear,y=first+ix*each;lanePositions.set(ds.id,{x:anchor===null?null:xyear(anchor),y,year:anchor,dataset:ds});
+  const bgrow=$svg('rect',{x:18,y:y-58,width:1204,height:115,rx:4,fill:ix%2?css('--lane2'):css('--lane1')});svg.append(bgrow);
+  svg.append($svg('text',{x:31,y:y-15,'font-size':15,'font-weight':750,fill:palette.Dataset},short(label(ds),18)));
+  svg.append($svg('text',{x:31,y:y+7,'font-size':10,fill:muted},anchor&&item.paper?`Introduced ${anchor}`:anchor?`First dated evidence ${anchor}`:'Undated'));
+  if(item.origins.length)svg.append($svg('text',{x:31,y:y+25,'font-size':10,fill:muted},`Derived from ${short(item.origins.map(label).join(', '),21)}`));
+  if(anchor===null)continue;
+  // A dataset's main timeline continues to its documented descendants.
+  // The following dataset branch joins this *same* solid timeline, rather than
+  // appearing as a separate dashed annotation.
+  const derivedYears=datasets
+    .filter(other=>other.origins.some(origin=>origin.id===ds.id))
+    .map(other=>other.introYear)
+    .filter(Number.isFinite);
+  const x0=xyear(anchor),last=Math.max(anchor,...item.refs.map(r=>r.year),...derivedYears);
+  svg.append($svg('line',{x1:x0,y1:y,x2:xyear(last),y2:y,stroke:palette.Dataset,'stroke-width':5.5,'stroke-linecap':'round',class:'genealogy-trunk'}));
+  const dot=$svg('g',{class:'genealogy-node',role:'button',tabindex:0,'aria-label':`${label(ds)} dataset; ${item.paper?'introduced '+anchor:'first observed '+anchor}`});
+  dot.append($svg('circle',{cx:x0,cy:y,r:8,fill:palette.Dataset,stroke:bg,'stroke-width':2}));dot.append($svg('circle',{cx:x0,cy:y,r:15,fill:'transparent','pointer-events':'all'}));
+  dot.append($svg('title',{},item.paper?`${label(ds)} introduced by ${label(item.paper)} (${anchor})`:`${label(ds)} · first dated relation ${anchor}`));
+  const selectDataset=()=>{state.selected=ds.id;inspect(ds,{year:anchor,kind:item.paper?'Dataset introduced':'First dated evidence'});};
+  dot.addEventListener('click',selectDataset);dot.addEventListener('keydown',e=>{if(e.key==='Enter'){selectDataset();}});svg.append(dot);
+  const grouped={};for(const r of item.refs){const key=String(r.year);(grouped[key]??=[]).push(r);}
+  const refs=item.refs.slice().sort((a,b)=>a.year-b.year||label(a.model).localeCompare(label(b.model)));
+  const counted={};for(const r of refs){
+   const yr=r.year,k=String(yr),i=counted[k]??0;counted[k]=i+1;const n=grouped[k].length;
+   const x=xyear(yr),shift=(i-(n-1)/2)*14,top= i%2===0?-29:29,branchY=y+top+shift;
+   const evalOnly=!['TRAINED_ON','FINETUNED_ON'].includes(r.relation);
+   svg.append($svg('path',{d:`M${x},${y} C${x-17},${y+top*.4} ${x+18},${branchY-top*.4} ${x},${branchY}`,stroke:evalOnly?muted:palette.Algorithm,'stroke-width':1.8,fill:'none','stroke-dasharray':evalOnly?'5 4':''}));
+   const node=$svg('g',{class:'genealogy-node',role:'button',tabindex:0,'aria-label':`${label(r.model)} ${yr}, ${r.relation.replaceAll('_',' ').toLowerCase()} ${label(ds)}`});
+   node.append($svg('circle',{cx:x,cy:branchY,r:7,fill:palette.Algorithm,stroke:bg,'stroke-width':2}));node.append($svg('circle',{cx:x,cy:branchY,r:15,fill:'transparent','pointer-events':'all'}));
+   // Labels are intentionally not printed at every mark: close publication dates otherwise overlap.
+   const showText=n===1;
+   if(showText)node.append($svg('text',{x:x+10,y:branchY+(top<0?-3:13),'font-size':11,fill:ink},short(label(r.model),15)));
+   node.append($svg('title',{},`${yr} · ${label(r.model)} · ${r.relation.replaceAll('_',' ')} · ${label(r.paper)}`));
+   const choose=()=>{state.selected=r.model.id;inspect(r.model,{year:yr,kind:`${r.relation.replaceAll('_',' ')} · ${label(ds)}`,paper:r.paper});};
+   node.addEventListener('click',choose);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});svg.append(node);
+  }
+ }
+ // Dataset descent is a SOLID branch of the original dataset timeline.
+ // Dataset nodes stay on their own lanes. Their node color stays orange,
+ // while model nodes keep their distinct technique/model palette.
+ // This is an evidenced dataset-to-dataset relationship, NOT model descent.
+ const derivativeEdges=[];for(const item of datasets)for(const origin of item.origins){
+  const from=lanePositions.get(origin.id),to=lanePositions.get(item.dataset.id);
+  if(from&&to&&from.x!==null&&to.x!==null)derivativeEdges.push({from,to,origin,derived:item.dataset});
+ }
+ for(const e of derivativeEdges){
+  const tx=e.to.x,ty=e.to.y,sy=e.from.y,dy=ty-sy;
+  // Fork from the ancestor's extended, thick horizontal dataset timeline,
+  // near the descendant's documented introduction date.
+  const sx=tx; // exact fork point where the ancestor's main timeline ends
+  const d=`M ${sx} ${sy} C ${sx+24} ${sy+dy*.28}, ${tx-20} ${ty-dy*.28}, ${tx} ${ty}`;
+  const path=$svg('path',{d,fill:'none',stroke:palette.Dataset,
+    'stroke-width':4.1,'stroke-linecap':'round','stroke-linejoin':'round',
+    class:'genealogy-derivation',role:'button',tabindex:0,
+    'aria-label':`${label(e.derived)} derived from ${label(e.origin)}`});
+  path.append($svg('title',{},`${label(e.origin)} → ${label(e.derived)} · documented DERIVED_FROM dataset relationship`));
+  const choose=()=>{state.selected=e.derived.id;inspect(e.derived,{year:e.to.year,kind:`Derived from ${label(e.origin)}`});};
+  path.addEventListener('click',choose);
+  path.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose();}});
+  svg.append(path);
+  genealogyEvents.push({id:e.derived.id,year:e.to.year,kind:'Dataset derived from · '+label(e.origin),label:label(e.derived)+' ← '+label(e.origin),original:e.derived});
+ }
+ // Keep dataset and model nodes in front of the genealogical branches.
+ for(const n of svg.querySelectorAll('.genealogy-node'))svg.append(n);
+ svg.append($svg('text',{x:32,y:chartHeight-32,'font-size':11,fill:muted},'Orange: dataset derivation · Solid: training / fine-tuning · Dashed: evaluation / retrieval / other use (source-documented)'));
+ if(!datasets.length)svg.append($svg('text',{x:620,y:350,'text-anchor':'middle','font-size':16,fill:muted},'No documented dataset genealogies match your filters.'));
+ state.genealogyEvents=genealogyEvents;
+ const rows=$('event-list');rows.replaceChildren();$('event-summary').textContent='Documented dataset links';
+ $('event-summary').nextElementSibling.textContent=`${genealogyEvents.length} dated events · click to inspect model and publication source`;
+ for(const ev of genealogyEvents.sort((a,b)=>a.year-b.year||a.label.localeCompare(b.label))){const b=document.createElement('button');b.className='event-row';b.type='button';const m=document.createElement('span');m.className='event-meta';m.textContent=`${ev.year} · ${ev.kind}`;const t=document.createElement('span');t.className='event-name';t.textContent=ev.label;b.append(m,t);b.addEventListener('click',()=>{state.selected=ev.id;inspect(ev.original,ev);});rows.append(b);}
+ if(!genealogyEvents.length)rows.textContent='No verified dataset-model relationships to list.';
+ $('view-subtitle').textContent='EVIDENCE-BASED DATASET GENEALOGIES';
+}
+function doiUrl(doi){const raw=String(doi||'').trim().replace(/^doi:/i,'').replace(/^https?:\/\/doi\.org\//i,'');return /^10\.\d{4,9}\/\S+$/i.test(raw)?'https://doi.org/'+encodeURIComponent(raw).replace(/%2F/gi,'/'):null;}
+function openAlexUrl(id){const value=String(id||'');const m=value.match(/(?:openalex\.org\/)?(W\d+)$/i);return m?'https://openalex.org/'+m[1].toUpperCase():null;}
+function safeLink(href,name){if(!href||!/^https:\/\//.test(href))return'';return `<a href="${safe(href)}" target="_blank" rel="noopener noreferrer">${safe(name)} ↗</a>`;}
+function inspect(n,event){if(!n)return;const map=new Map(state.data.nodes.map(n=>[n.id,n]));const e=state.edges.filter(e=>e.source===n.id||e.target===n.id),row=(name,value)=>value===undefined||value===null||value===''?'':`<dt>${safe(name)}</dt><dd>${safe(value)}</dd>`;
+let meta=row('Agent system',n.agent_system_kind)+row('AFPG output evidence',n.afpg_output_evidence)+row('Training basis status',n.training_basis_status)+row('Foundation model',n.foundation_model)+row('Model layer',n.model_layer)+row('Year',n.year)+row('Dataset release',n.first_release_year)+row('AFPG scope',n.afpg_scope)+row('Dataset type',n.dataset_type)+row('Access',n.access_notes)+row('Review',n.review_status)+row('Roles',(n.publication_roles||[]).join(', '))+row('Scope',n.inclusion_type)+row('Country',n.country_code)+row('Dataset size',n.dataset_size);
+if(event)meta+=row('Timeline',`${event.year} · ${event.kind}`);
+const doi=doiUrl(n.doi)||doiUrl(n.dataset_doi),openAlex=openAlexUrl(n.openalex_id)||openAlexUrl(n.id);const support=event?.paper||(n.type==='Algorithm'?state.data.edges.filter(e=>['INTRODUCES','DOCUMENTS'].includes(e.type)&&e.target===n.id).map(e=>map.get(e.source)).find(Boolean):n.type==='Dataset'?state.data.edges.filter(e=>e.type==='INTRODUCES_DATASET'&&e.target===n.id).map(e=>map.get(e.source)).find(Boolean):null);
+const sourceDoi=support?doiUrl(support.doi):null,sourceOA=support?openAlexUrl(support.openalex_id):null;
+const sources=[safeLink(doi,'Open publication / DOI'),safeLink(openAlex,'OpenAlex bibliographic record'),safeLink(/^https:\/\/[^\s"<>]+$/.test(n.source_url||'')?n.source_url:null,'Primary source / project'),safeLink(sourceDoi,'Supporting publication / DOI'),safeLink(sourceOA,'Supporting publication / OpenAlex')].filter(Boolean).join('');
+const details=e.slice(0,60).map(r=>{const linked=map.get(r.source===n.id?r.target:r.source);if(!linked)return'';
+const provenance=safeLink(/^https:\/\/[^\s"<>]+$/.test(r.evidence_url||'')?r.evidence_url:null,'Evidence');
+return `<div class="relationship"><button type="button" data-go="${safe(linked.id)}">${safe(r.type.replaceAll('_',' '))}${r.derived?' (derived)':''}: ${safe(short(label(linked),43))}</button>${provenance}</div>`;}).join('');
+const dsRelations=state.data.edges.filter(r=>r.source===n.id&&['TRAINED_ON','FINETUNED_ON','EVALUATED_ON','RETRIEVES_FROM','USES_DATASET'].includes(r.type)&&map.get(r.target)?.type==='Dataset')
+.map(r=>`<div class="provenance-record"><strong>${safe(r.type.replaceAll('_',' '))}</strong> · ${safe(label(map.get(r.target)))} ${safeLink(/^https:\/\/[^\s"<>]+$/.test(r.evidence_url||'')?r.evidence_url:null,'Source')}</div>`).join('');
+const basis=n.type==='Algorithm'?`<div class="basis-record"><strong>DATA / TRAINING PROVENANCE</strong>${dsRelations||'<p class="muted">No dataset relation documented. Do not infer training from agent type or evaluation.</p>'}</div>`:'';
+$('details').innerHTML=`<span class="tag">${safe(n.type)}</span><h3>${safe(label(n))}</h3><dl>${meta}</dl>${sources?'<div class="source-links">'+sources+'</div>':'<p class="muted">No DOI / OpenAlex link stored for this record.</p>'}${basis}<div class="linked"><strong>${e.length} VISIBLE RELATIONSHIPS</strong>${details||'<p class="muted">No linked entities in this filtered view.</p>'}</div>`;
+$('details').querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>{const x=map.get(btn.dataset.go);if(x){state.selected=x.id;inspect(x);if(state.view==='network')highlight(x.id);}}));}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);}
+function exportSVG(){const svg=$('graphic').cloneNode(true);svg.setAttribute('xmlns',NS);const bb=$('graphic').viewBox.baseVal;svg.setAttribute('width',String(bb.width*2));svg.setAttribute('height',String(bb.height*2));svg.setAttribute('viewBox',`0 0 ${bb.width} ${bb.height}`);svg.insertBefore($svg('title',{},`AFPG Atlas · ${state.view} · ${new Date().toISOString().slice(0,10)}`),svg.firstChild);
+// Remove presentation-only faded/highlighted states so saved figure is fully legible.
+for(const el of svg.querySelectorAll('.dimmed,.highlight'))el.classList.remove('dimmed','highlight');
+return new XMLSerializer().serializeToString(svg);}
+function saveSVG(){download(new Blob([exportSVG()],{type:'image/svg+xml;charset=utf-8'}),`AFPG_Atlas_${state.view}_${state.theme}.svg`);}
+async function savePNG(){let url=null;try{url=URL.createObjectURL(new Blob([exportSVG()],{type:'image/svg+xml;charset=utf-8'}));const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});const bb=$('graphic').viewBox.baseVal,scale=Math.min(4,16000/bb.height),canvas=document.createElement('canvas');canvas.width=Math.ceil(bb.width*scale);canvas.height=Math.ceil(bb.height*scale);const ctx=canvas.getContext('2d');ctx.fillStyle=css('--stage');ctx.fillRect(0,0,canvas.width,canvas.height);ctx.scale(scale,scale);ctx.drawImage(img,0,0,bb.width,bb.height);canvas.toBlob(blob=>blob?download(blob,`AFPG_Atlas_${state.view}_${canvas.width}x${canvas.height}.png`):alert('Export failed'),'image/png');}catch(e){alert('PNG failed: '+e.message);}finally{if(url)URL.revokeObjectURL(url);}}
+function saveJSON(){const ids=new Set(state.nodes.map(n=>n.id));const filtered={...state.data,exported_at:new Date().toISOString(),exported_view:state.view,nodes:state.nodes,edges:state.edges.filter(e=>ids.has(e.source)&&ids.has(e.target))};download(new Blob([JSON.stringify(filtered,null,2)],{type:'application/json'}),`AFPG_Atlas_filtered_${state.view}.json`);}
+function reset(){if(!state.data)return;for(const id of ['search','dataset','technique','representation','country','institution','author','role','review-status'])$(id).value='';const years=state.data.nodes.filter(n=>n.type==='Publication').map(n=>yearNumber(n.year)).filter(x=>x!==null);$('from-year').value=years.length?Math.min(...years):1950;$('to-year').value=years.length?Math.max(...years):2026;
+for(const id of ['show-publications','show-algorithms','show-datasets','show-techniques','show-representations','show-authors','show-institutions','show-labels'])$(id).checked=true;$('show-countries').checked=false;$('show-citations').checked=false;$('show-relationship-labels').checked=false;$('mode').value='cluster';$('timeline-scale').value='auto';$('network-visibility').value='connected';$('catalogue-datasets').checked=true;state.visibleDatasets=new Set(state.data.nodes.filter(n=>n.type==='Dataset').map(n=>n.id));state.visibleDatasetsRemoved=new Set();state.selected=null;state.cohort=null;populateControls();render();}
+async function togglePresentation(){const el=$('afpg-app');if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});el.classList.remove('presenting');}
+else if(el.classList.contains('presenting'))el.classList.remove('presenting');else{try{if(!el.requestFullscreen)throw new Error('Fullscreen unavailable');await el.requestFullscreen();}catch(err){el.classList.add('presenting');}}updateFullscreenLabel();}
+function updateFullscreenLabel(){const on=!!document.fullscreenElement||$('afpg-app').classList.contains('presenting');$('presentation-toggle').textContent=on?'↙ Exit':'⛶ Present';$('presentation-toggle').setAttribute('aria-pressed',String(on));}
+function setTheme(theme){state.theme=theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',state.theme);$('theme-toggle').textContent=state.theme==='dark'?'☼ Light':'◐ Dark';try{localStorage.setItem('afpg_theme',state.theme);}catch{}render();}
+function view(mode){state.view=mode;state.cohort=null;state.selected=null;for(const btn of document.querySelectorAll('[data-view]')){btn.classList.toggle('active',btn.dataset.view===mode);btn.setAttribute('aria-pressed',String(btn.dataset.view===mode));}render();}
+function bindings(){for(const id of ['search','dataset','technique','representation','country','institution','author','role','review-status','from-year','to-year','mode','tree-root','network-visibility','catalogue-datasets','timeline-scale','show-publications','show-algorithms','show-datasets','show-techniques','show-representations','show-authors','show-institutions','show-countries','show-citations','show-labels','show-relationship-labels'])$(id).addEventListener(id==='search'?'input':'change',()=>{state.selected=null;state.cohort=null;render();});
+for(const kind of ['author','institution']){
+ $(''+kind).addEventListener('change',()=>{
+    $('show-'+(kind==='author'?'authors':'institutions')).checked=$(''+kind).value!=='__none__';
+    render();
+ });
+}
+for(const btn of document.querySelectorAll('[data-view]'))btn.addEventListener('click',()=>view(btn.dataset.view));
+$('reset').addEventListener('click',reset);$('datasets-all').addEventListener('click',()=>{state.visibleDatasets=new Set(state.data.nodes.filter(n=>n.type==='Dataset').map(n=>n.id));state.visibleDatasetsRemoved=new Set();populateControls();render();});$('datasets-none').addEventListener('click',()=>{state.visibleDatasets.clear();state.visibleDatasetsRemoved=new Set(state.data.nodes.filter(n=>n.type==='Dataset').map(n=>n.id));populateControls();render();});
+$('theme-toggle').addEventListener('click',()=>setTheme(state.theme==='dark'?'light':'dark'));
+$('presentation-toggle').addEventListener('click',togglePresentation);document.addEventListener('fullscreenchange',updateFullscreenLabel);
+$('toggle-filters').addEventListener('click',()=>$('afpg-app').classList.toggle('filters-collapsed'));
+$('toggle-inspector').addEventListener('click',()=>$('afpg-app').classList.toggle('inspector-collapsed'));
+$('download-svg').addEventListener('click',saveSVG);$('download-png').addEventListener('click',savePNG);$('download-json').addEventListener('click',saveJSON);
+
+$('spring-physics').addEventListener('change',()=>{stopPhysics();if(physicsAllowed())wakePhysics();refreshQuickToggles();});
+$('relayout').addEventListener('click',()=>{state.selected=null;state.simVel={};render();});
+$('zoom-in').addEventListener('click',()=>zoomAt(1.25));$('zoom-out').addEventListener('click',()=>zoomAt(1/1.25));$('zoom-reset').addEventListener('click',()=>{state.zoom=1;state.panX=0;state.panY=0;updateNetworkZoom();});
+}
+if(state.theme==='dark')document.documentElement.setAttribute('data-theme','dark');bindings();$('theme-toggle').textContent=state.theme==='dark'?'☼ Light':'◐ Dark';loadSnapshot();if(!window.AFPG_EMBEDDED_SNAPSHOT)setInterval(loadSnapshot,5*60*1000);
+})();
+</script>
+</body>
+</html>
